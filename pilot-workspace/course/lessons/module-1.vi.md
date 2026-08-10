@@ -1,62 +1,174 @@
-# Module 1 — Đọc dự án, giao việc và kiểm chứng thay đổi
+# Module 1 — Giao tiếp hiệu quả với coding agent: Planning, PRD và prompt
 
-## Kết quả
+## Vì sao planning lại quan trọng?
 
-Sau khoảng 70 phút, bạn có thể:
+Cũng giống như con người, có một kế hoạch kỹ càng trước khi xây sẽ giúp coding
+agent tránh phạm những sai lầm ngớ ngẩn sau này. Nó tưởng chừng tốn thời gian,
+nhưng thực chất planning kỹ sẽ giúp bạn đỡ phải debug và sửa một ứng dụng không
+vừa ý mình. Tin mình đi, sửa một ứng dụng đã đi sai hướng sẽ tốn thời gian hơn
+nhiều so với planning kỹ ngay từ đầu.
 
-- đọc và chạy một codebase có sẵn trước khi yêu cầu thay đổi,
-- phân biệt hướng dẫn dùng lâu dài với yêu cầu chỉ dùng cho một công việc,
-- viết bản mô tả công việc có phạm vi và tiêu chí hoàn thành,
-- xem và duyệt kế hoạch trước khi Codex sửa file,
-- xem phần so sánh thay đổi (`diff`), chạy kiểm tra và quan sát giao diện, và
-- giải thích vì sao thay đổi an toàn để chấp nhận.
+Không phải việc nào cũng cần planning. Nếu yêu cầu nhỏ và dễ làm lại khi có lỗi,
+bạn có thể giao trực tiếp cho coding agent. Tuy nhiên, khi bắt đầu xây một sản
+phẩm hoặc khi công việc còn nhiều quyết định chưa rõ và nhiều bước phụ thuộc
+nhau, hãy lập kế hoạch trước. Nhờ đó, coding agent có thể hiểu đúng vấn đề rồi
+mới viết code.
 
-## Dự án dùng để thực hành
+[Microsoft Engineering Fundamentals](https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/engagement-process/)
+cũng khuyên chỉ xem xét thiết kế khi cần. Những dấu hiệu đáng planning gồm yêu
+cầu còn mơ hồ, có nhiều điều chưa biết hoặc người thực hiện chưa thể chỉ ra đầy
+đủ các bước cần làm.
 
-Bạn sẽ luyện các kỹ năng trên trong ứng dụng ContentPilot tại `contentpilot/`.
-Trạng thái ban đầu (`baseline`) là một ứng dụng chạy được nhưng chưa có quy
-trình tạo nội dung. Bài học này không thêm AI, nghiên cứu, tạo bản nháp, đăng
-bài hoặc kết nối hệ thống bên ngoài.
+## Kết quả của module
 
-## Bài thực hành chỉnh sửa giao diện
+Module này kéo dài khoảng 60–75 phút và có thể tạm dừng giữa các checkpoint. Khi
+hoàn thành, bạn có thể:
 
-Cải thiện nút hành động chính trên màn hình chào mừng khi xem bằng màn hình hẹp:
+- giải thích khi nào cần planning và khi nào một yêu cầu trực tiếp là đủ,
+- giải thích PRD giữ những quyết định nào,
+- dùng năm câu hỏi đơn giản để viết prompt planning,
+- dùng coding agent như một người phỏng vấn để làm rõ ý tưởng sản phẩm,
+- tạo và duyệt một PRD một trang,
+- yêu cầu coding agent chuyển PRD thành implementation plan, và
+- kiểm tra PRD với implementation plan có khớp nhau trước khi bắt đầu code.
 
-- phạm vi cho phép: `contentpilot/app/page.tsx` và
-  `contentpilot/app/globals.css`,
-- khi khung hiển thị rộng tối đa 640px, nút phải chiếm toàn bộ chiều rộng của
-  cột nội dung, có vùng chạm cao ít nhất 54px và giữ mũi tên ở mép phải,
-- trên máy tính, nút vẫn chỉ rộng vừa đủ nội dung như trạng thái ban đầu,
-- trang không bị tràn ngang,
-- không đổi route đích `/setup`,
-- không sửa file ngoài phạm vi.
+Module này dừng ở planning. Bạn chưa cần đọc code, chọn công nghệ, cài gói phụ
+thuộc hay xây giao diện. Implementation và debugging sẽ được học ở bước tiếp
+theo của khóa học.
 
-Trạng thái ban đầu phải vượt qua kiểm tra trước khi bạn cho phép sửa file. Sau
-khi sửa, `npm run check` phải đạt; bạn cũng cần xem phần thay đổi và kiểm tra
-giao diện trên máy tính lẫn màn hình hẹp.
+## Ý tưởng thực hành: ContentPilot
 
-## Bản ghi bằng chứng
+Khóa học cung cấp điểm bắt đầu sau:
 
-Sao chép `artifacts/module-1-evidence.template.md` thành
-`artifacts/module-1-evidence.md`. File này ghi lại lệnh đã chạy, bản mô tả công
-việc, file đã thay đổi, kết quả kiểm tra, quan sát giao diện, quyết định chấp
-nhận và rủi ro còn lại.
+> ContentPilot là công cụ giúp người sáng tạo phân tích các bài viết hiện có
+> trên profile — hoặc một profile mẫu nếu chưa có dữ liệu — rồi đề xuất những ý
+> tưởng nội dung có khả năng bắt kịp xu hướng.
 
-## Tiêu chí hoàn thành
+Đây mới là ý tưởng, chưa phải kế hoạch. Ý tưởng chưa xác định luồng sử dụng,
+đầu vào, đầu ra, phạm vi phiên bản đầu hoặc dấu hiệu hoàn thành. PRD sẽ giữ những
+quyết định này trước khi coding agent đề xuất cách xây.
 
-Module hoàn thành khi:
+## PRD là gì?
 
-- app chạy bằng lệnh được ghi trong README,
-- `npm run check` đạt,
-- giao diện đúng bản mô tả công việc trên máy tính và màn hình hẹp,
-- phần so sánh thay đổi chỉ chứa file đã được phê duyệt,
-- `contentpilot/AGENTS.md` có lựa chọn dự án riêng của Learner,
-- bạn phân biệt đúng hành động chỉ đọc, sửa file, dùng mạng hoặc cài đặt, xóa dữ
-  liệu và xuất bản ra bên ngoài, và
-- bạn giải thích được vì sao bằng chứng đủ để chấp nhận thay đổi.
+PRD, viết tắt của *Product Requirements Document*, là tài liệu mô tả sản phẩm
+cần đạt kết quả gì, vì sao sản phẩm cần tồn tại, phạm vi phiên bản đầu và cách
+nhận biết sản phẩm đã đáp ứng yêu cầu. PRD tập trung vào quyết định về sản phẩm,
+không đi sâu vào code hoặc công nghệ.
 
-## Dấu hiệu kỹ năng có thể chuyển giao
+PRD một trang của bạn cần có:
 
-Bạn có thể áp dụng lại vòng `đọc → mô tả → duyệt kế hoạch → thực thi → kiểm
-chứng` cho một thay đổi nhỏ trong dự án khác và nêu bằng chứng cần xem trước
-khi chấp nhận.
+1. Ý tưởng sản phẩm.
+2. Luồng sử dụng cốt lõi.
+3. Đầu vào.
+4. Đầu ra.
+5. Phạm vi phiên bản 1.
+6. Ngoài phạm vi.
+7. `Done When` — các dấu hiệu hoàn thành có thể quan sát và kiểm tra.
+8. Câu hỏi còn mở.
+
+Khóa học chưa yêu cầu phần persona. Mục tiêu ở đây là luyện cách làm rõ sản phẩm
+và giao tiếp với coding agent, không phải hoàn thành mọi loại tài liệu product.
+
+Mẫu PRD của
+[Atlassian](https://www.atlassian.com/software/confluence/templates/product-requirements?category=services)
+đưa ra một ví dụ: nếu nhóm giả định phần lớn người dùng truy cập bằng máy tính
+bảng, một yêu cầu có thể là giao diện phải hiển thị tốt trên máy tính bảng. Mẫu
+cũng dành riêng chỗ cho câu hỏi còn mở và phần ngoài phạm vi nhằm hạn chế phạm
+vi tự phình ra ngoài ý định ban đầu.
+
+## Prompt engineering là gì?
+
+Prompt là lời giao việc cho coding agent. Prompt engineering là cách làm lời
+giao việc đó đủ rõ để agent hiểu đúng và trả lại kết quả bạn có thể kiểm tra.
+Với một việc planning, hãy trả lời năm câu hỏi:
+
+1. **Bạn muốn coding agent giúp làm việc gì?**
+2. **Coding agent cần biết những thông tin nào?**
+3. **Coding agent nên làm việc với bạn như thế nào?**
+4. **Coding agent không được tự làm điều gì?**
+5. **Kết quả cuối cùng cần có những gì?**
+
+Không phải prompt nào cũng cần viết dài. Một yêu cầu nhỏ có thể chỉ cần một câu.
+Năm câu hỏi trên hữu ích khi công việc còn nhiều quyết định hoặc cần nhiều lượt
+trao đổi.
+
+[Tài liệu chính thức của OpenAI](https://developers.openai.com/api/docs/guides/latest-model)
+khuyên prompt hướng đến kết quả nên nêu mục tiêu, bối cảnh, ràng buộc, bằng chứng
+cần có, tiêu chí thành công và định dạng đầu ra. Một ví dụ trong tài liệu yêu
+cầu agent xem xét kế hoạch chuyển dữ liệu, tìm nguy cơ mất dữ liệu hoặc gián
+đoạn, dẫn lại bước liên quan và xếp năm rủi ro quan trọng nhất theo thứ tự.
+
+Năm câu hỏi của khóa học là cách diễn đạt lại hướng dẫn đó cho người mới. Khi áp
+dụng vào ContentPilot:
+
+- việc cần làm là hỗ trợ tạo PRD,
+- thông tin ban đầu là ý tưởng một câu,
+- cách làm việc là hỏi một câu mỗi lượt,
+- coding agent không được tự quyết định thay bạn hoặc viết code, và
+- kết quả cuối là PRD một trang có đủ tám phần.
+
+Bạn giữ quyền quyết định sản phẩm. Coding agent giúp đặt câu hỏi, phát hiện điểm
+mơ hồ và tổ chức câu trả lời thành tài liệu.
+
+## Implementation plan là gì?
+
+Implementation plan là kế hoạch biến PRD đã duyệt thành những bước xây dựng có
+thứ tự. PRD giữ quyết định về sản phẩm; implementation plan giữ cách thực hiện
+và kiểm tra.
+
+Bạn chưa cần biết tên file hay cách viết code. Coding agent có trách nhiệm đề
+xuất và giải thích các thành phần kỹ thuật bằng ngôn ngữ dành cho người mới. Mỗi
+bước trong plan cần nêu:
+
+- mục tiêu của bước,
+- thành phần hoặc file dự kiến liên quan,
+- kết quả có thể quan sát sau bước đó, và
+- cách kiểm tra kết quả.
+
+Plan cũng phải nêu thứ tự phụ thuộc, giả định, rủi ro, quyết định kỹ thuật còn
+mở và cách kiểm tra toàn bộ luồng. Plan không được tự thêm tính năng nằm ngoài
+PRD và chưa được phép chứa code triển khai.
+
+[Mẫu Task Design Review của Microsoft](https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/templates/template-task-design-review/)
+tách rõ mục tiêu, trong phạm vi, ngoài phạm vi, phương án, thành phần cần thay
+đổi và câu hỏi còn mở. Khóa học dùng phiên bản ngắn hơn cho người mới nhưng vẫn
+giữ nguyên mục đích: mỗi bước phải gắn với một yêu cầu và một cách kiểm tra.
+
+Quay lại ví dụ máy tính bảng của Atlassian: PRD có thể yêu cầu giao diện hiển
+thị tốt trên máy tính bảng. Implementation plan sẽ nêu bước chỉnh bố cục và
+cách kiểm tra ở chiều rộng máy tính bảng. Đây là mối liên hệ giữa điều sản phẩm
+cần đạt và cách chứng minh điều đó đã được thực hiện.
+
+## Checkpoint hoàn thành
+
+Bạn hoàn thành Module 1 khi có một **planning package** gồm:
+
+- `artifacts/PRD.md`, và
+- `artifacts/implementation-plan.md`.
+
+PRD đạt khi đủ tám phần ở trên, ngắn gọn trong khoảng một trang, không chứa chi
+tiết triển khai và đã được bạn duyệt rõ ràng.
+
+Implementation plan đạt khi:
+
+- dùng `PRD.md` đã duyệt làm nguồn,
+- có cách tiếp cận tổng thể bằng ngôn ngữ dễ hiểu,
+- chia công việc thành các bước nhỏ có thứ tự,
+- mỗi bước có mục tiêu, thành phần hoặc file, kết quả quan sát và cách kiểm tra,
+- nêu phụ thuộc, giả định, rủi ro và câu hỏi kỹ thuật còn mở,
+- có kiểm tra toàn bộ luồng từ đầu đến cuối, và
+- không mở rộng phạm vi hoặc bắt đầu viết code.
+
+Hai tài liệu khớp nhau khi mọi yêu cầu trong phạm vi PRD đều xuất hiện trong
+plan, mọi bước của plan đều truy ngược được về PRD, phần ngoài phạm vi không bị
+đưa trở lại và các mục `Done When` trở thành bằng chứng kiểm tra trong plan.
+
+Trước khi qua module tiếp theo, bạn cần duyệt cả hai tài liệu và giải thích bằng
+lời của mình ít nhất một quyết định về phạm vi.
+
+## Nguồn và lựa chọn sư phạm
+
+Các nguyên tắc về planning, PRD, prompt và thiết kế công việc trong module dựa
+trên các nguồn chính thức được liên kết ngay tại phần liên quan. Yêu cầu PRD một
+trang, tám phần, chưa dùng persona, năm câu hỏi dành cho người mới và cách chia
+checkpoint là lựa chọn sư phạm riêng của khóa học này.
