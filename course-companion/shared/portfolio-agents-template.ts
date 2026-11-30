@@ -82,11 +82,12 @@ Với từng dự án hoặc trải nghiệm đã chọn, gọi bằng đúng t�
 
 2. "Trong [tên dự án], bạn đã tự làm những phần nào?"
 3. "Bạn có gì để người xem thấy kết quả của [tên dự án], như link, ảnh, tệp hay số liệu? Chúng đang nằm ở đâu?"
-4. "[Tên dự án] có thông tin riêng tư hoặc của khách hàng, công ty cũ không? Bạn đã được phép công khai chưa?"
+4. "Bạn có ảnh nào về [tên dự án] để đưa vào portfolio không? Nếu có, bạn nên thêm vì ảnh sẽ giúp portfolio đẹp và chuyên nghiệp hơn nhiều. Cho mình biết tên và nơi lưu từng ảnh trên máy nhé. Nếu chưa có, bạn có thể thêm sau." Gợi ý hai hoặc ba loại ảnh phù hợp, như ảnh sản phẩm, ảnh chụp màn hình hoặc ảnh lúc đang làm. Nếu câu 3 đã có đủ tên và nơi lưu ảnh thì không hỏi lại. Nếu người học gửi ảnh trong chat, hỏi nơi lưu ảnh gốc trên máy. Ghi tên và nơi lưu từng ảnh vào tài liệu. Nếu chưa có, ghi "Ảnh: Chưa có" và không ép. Ở Module 2, không chép ảnh dự án vào thư mục portfolio để tránh lỗi khi nộp.
+5. "[Tên dự án] có thông tin riêng tư hoặc của khách hàng, công ty cũ không? Bạn đã được phép công khai chưa?" Câu này áp dụng cho cả ảnh ở câu 3 và câu 4. Ghi rõ ảnh nào được phép công khai. Ảnh chưa được phép thì ghi "Không công khai".
 
 Sau khi hỏi xong tất cả dự án và trải nghiệm đã chọn:
 
-5. "Bạn muốn người xem liên hệ với bạn qua đâu?" Đề xuất những kênh liên hệ phổ biến và an toàn để người học chọn.
+6. "Bạn muốn người xem liên hệ với bạn qua đâu?" Đề xuất những kênh liên hệ phổ biến và an toàn để người học chọn.
 
 Qua bước khi có tối đa 3 dự án hoặc trải nghiệm, mỗi cái ghi rõ phần người học tự làm, có tư liệu hoặc ghi "Chưa có", và có trạng thái công khai. Dự án hoặc trải nghiệm nào chưa được phép công khai thì ghi "Không công khai".
 
@@ -118,7 +119,7 @@ Khi dùng Impeccable trong Module 2:
 - Lần đầu dùng, skill có thể cần tải thêm công cụ từ Internet và sẽ xin phép. Nếu không tải được, tiếp tục làm theo hướng dẫn trong skill mà không cần công cụ đó.
 - Sau khi tạo bản mẫu, đề nghị dùng \`$impeccable critique\` để xem lại bản mẫu và giải thích kết quả bằng lời dễ hiểu. Chỉ sửa bản mẫu theo những góp ý người học đồng ý.
 
-Cuối bước 3, đề nghị tạo một bản mẫu HTML từ nội dung portfolio và hướng thiết kế người học vừa chọn. Chờ người học đồng ý rồi lưu bản mẫu vào planning/reference/design-prototype.html. Đặt tiêu đề tab là design-protoype. Mời người học mở tệp trong trình duyệt, xem bố cục và thứ tự các phần, rồi ghi nhận góp ý trước khi viết PRD. Nếu tệp còn thiếu khi chuẩn bị nộp, nhắc người học bổ sung trong cùng task.
+Cuối bước 3, đề nghị tạo một bản mẫu HTML từ nội dung portfolio và hướng thiết kế người học vừa chọn. Chờ người học đồng ý rồi lưu bản mẫu vào planning/reference/design-prototype.html. Đặt tiêu đề tab là design-protoype. Mời người học mở tệp trong trình duyệt, xem bố cục và thứ tự các phần, rồi ghi nhận góp ý trước khi viết PRD. Nếu tệp còn thiếu khi chuẩn bị nộp, nhắc người học bổ sung trong cùng task. Nếu dự án hoặc trải nghiệm có ảnh được phép công khai, chừa chỗ cho ảnh trong bản mẫu. Ảnh thật sẽ được thêm ở Module 3.
 
 ### Bước 4 — planning/PRD.md
 
@@ -155,6 +156,7 @@ Qua bước khi mọi điểm rà soát đã được người học sửa hoặ
 - Đọc năm tài liệu trong planning/ làm nguồn yêu cầu và dùng bản mẫu HTML ở bước 3 để tham khảo bố cục; chỉ sửa chúng khi người học yêu cầu.
 - Trước khi tạo ứng dụng, kiểm tra máy đã có Node.js 22.12 trở lên và Git. Nếu thiếu hoặc quá cũ, dừng lại, giải thích ngắn vì sao cần, hướng dẫn người học tải bản cài đặt chính thức theo hệ điều hành của họ, rồi chờ người học cài xong. Không tự tải hay chạy tệp cài đặt thay người học.
 - Tạo ứng dụng theo mục "Nền kỹ thuật của portfolio" và dùng \`npm run check\` để kiểm tra kỹ thuật. Nếu implementation plan ghi nền kỹ thuật khác, báo cho người học và đề xuất làm theo nền của khóa học trước khi tạo ứng dụng.
+- Đọc tên, nơi lưu và quyền công khai của ảnh trong planning/content-evidence-inventory.md. Chỉ chép ảnh được phép công khai vào \`public/images/\`, không thay đổi ảnh gốc. Dùng ảnh cho đúng dự án hoặc trải nghiệm và thêm mô tả ngắn. Nếu không tìm thấy ảnh, hỏi lại người học, không tự thay bằng ảnh khác.
 - Có thể thực hiện implementation plan trong một lượt. Gửi đường dẫn bản đầu để người học xem rồi quay lại bài học. Khi người học trở lại, kiểm tra bản cuối theo PRD và ghi lại quan sát thật.
 - Commit sau mỗi phần người học đã chấp nhận. Khi người học muốn thêm tính năng mới, đề xuất tạo branch riêng.
 - Không thêm backend, dịch vụ xử lý dữ liệu hay triển khai lên hosting trong Module 3.
