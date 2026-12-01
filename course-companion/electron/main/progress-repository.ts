@@ -31,6 +31,7 @@ import {
   type ProgressUpdate,
   type SceneId
 } from '../../shared/contracts'
+import { moduleThreeDefinition } from '../../shared/course/modules/module-3'
 import { isApprovedCodexConfiguration } from './practice-task-policy'
 
 const checkpointSet = new Set<string>(checkpointIds)
@@ -655,13 +656,43 @@ function assertPortfolioMasteryGate(update: ProgressUpdate, current: LearnerProg
   }
 }
 
+const retiredModuleThreePage = 'module-3-complete'
+const moduleFourEntry = moduleThreeDefinition.completionDestination
+const moduleFourOpeningPosition = {
+  currentLessonId: moduleFourEntry.moduleId,
+  currentCourseLessonId: courseLessonIdForScene(moduleFourEntry.sceneId),
+  checkpointId: sceneCheckpoint[moduleFourEntry.sceneId],
+  sceneId: moduleFourEntry.sceneId
+} as const
+
+const moduleThreeSummaryPosition = {
+  currentLessonId: 'module-3',
+  currentCourseLessonId: 'm3-independent-enhancement',
+  checkpointId: 'm3-mastery',
+  sceneId: 'module-3-mastery-summary'
+} as const
+
+function hasCurrentPortfolioBuildHandoff(receipt: PracticeCompletionReceipt): boolean {
+  return isPortfolioBuildPackageVersion(receipt.practiceVersion) && receipt.portfolioBuildHandoff?.schemaVersion === 2
+}
+
 function hasPortfolioBuildCompletion(progress: LearnerProgress): boolean {
   return progress.practiceCompletions.some((receipt) =>
     receipt.courseRunId === progress.courseRunId
     && receipt.practiceId === 'm3-portfolio-build'
     && receipt.checkpointId === 'm3-complete'
-    && receipt.destination.sceneId === 'module-3-complete'
-    && isPortfolioBuildPackageVersion(receipt.practiceVersion) && receipt.portfolioBuildHandoff?.schemaVersion === 2)
+    && (receipt.destination.sceneId === retiredModuleThreePage || receipt.destination.sceneId === moduleFourEntry.sceneId)
+    && hasCurrentPortfolioBuildHandoff(receipt))
+}
+
+function skipRetiredModuleThreeCompletionPage(progress: LearnerProgress): LearnerProgress {
+  const sceneHistory = progress.sceneHistory.filter((sceneId) => sceneId !== retiredModuleThreePage)
+  if (progress.sceneId !== retiredModuleThreePage) {
+    return sceneHistory.length === progress.sceneHistory.length ? progress : { ...progress, sceneHistory }
+  }
+  const position = hasPortfolioBuildCompletion(progress) ? moduleFourOpeningPosition : moduleThreeSummaryPosition
+  if (sceneHistory.at(-1) === position.sceneId) sceneHistory.pop()
+  return { ...progress, ...position, sceneHistory }
 }
 
 function assertModuleFourUnlockGate(update: ProgressUpdate, current: LearnerProgress | null): void {
@@ -818,10 +849,10 @@ function migrateLearnerProgress(value: unknown): LearnerProgress | null {
       && !hasPortfolioModuleCompletion(normalized)
       && normalized.practiceCompletions.some((receipt) => receipt.practiceId === 'm2-portfolio-planning'
         && receipt.practiceVersion === '1.0.0' && receipt.courseRunId === normalized.courseRunId)
-    return requiresFreshPortfolioReview ? {
+    return skipRetiredModuleThreeCompletionPage(requiresFreshPortfolioReview ? {
       ...normalized, currentLessonId: 'module-2', currentCourseLessonId: 'm2-portfolio-brief',
       checkpointId: 'm2-portfolio-planning', sceneId: 'module-2-portfolio-practice'
-    } : normalized
+    } : normalized)
   }
 
   return null
@@ -1046,11 +1077,13 @@ export class ProgressRepository {
     if (!isPracticeCompletionReceipt(receipt)
       || receipt.practiceId !== 'm3-portfolio-build'
       || receipt.checkpointId !== 'm3-complete'
-      || receipt.destination.lessonId !== 'module-3'
-      || receipt.destination.checkpointId !== 'm3-complete'
-      || receipt.destination.sceneId !== 'module-3-complete'
       || !receipt.portfolioBuildHandoff) {
       return Promise.reject(new Error('Invalid Module 3 completion receipt'))
+    }
+    const canEnterModuleFour = hasCurrentPortfolioBuildHandoff(receipt)
+    const destination = canEnterModuleFour ? moduleFourEntry.sceneId : retiredModuleThreePage
+    if (receipt.destination.sceneId !== destination) {
+      return Promise.reject(new Error('Invalid Module 3 completion destination'))
     }
     return this.runExclusive(async () => {
       const current = await this.readProgress(this.statePath)
@@ -1079,11 +1112,8 @@ export class ProgressRepository {
         !(item.courseRunId === receipt.courseRunId && item.practiceId === receipt.practiceId && item.runId === receipt.runId))
       const updated: LearnerProgress = {
         ...progress,
-        currentLessonId: 'module-3',
-        currentCourseLessonId: 'm3-independent-enhancement',
-        checkpointId: 'm3-complete',
-        sceneId: 'module-3-complete',
-        sceneHistory: [...progress.sceneHistory, progress.sceneId].slice(-200),
+        ...(canEnterModuleFour ? moduleFourOpeningPosition : moduleThreeSummaryPosition),
+        sceneHistory: canEnterModuleFour ? [...progress.sceneHistory, progress.sceneId].slice(-200) : progress.sceneHistory,
         completedCheckpointIds,
         practiceCompletions: [...completions, structuredClone(receipt)],
         updatedAt: this.now().toISOString()

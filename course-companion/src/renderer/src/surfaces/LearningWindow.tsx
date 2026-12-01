@@ -2950,7 +2950,8 @@ export function LearningWindow() {
       setProgress(completed)
       setOutlineSceneId(null)
       setReviewHistoryIndex(null)
-      setDestination('lesson')
+      setTeacherOpen(false)
+      setDestination('home')
     } catch {
       setError('Gate Module 3 chưa đạt. Hãy làm mới Practice và bổ sung artifact, biên nhận phần xây dựng hoặc câu trả lời còn thiếu.')
     } finally {
@@ -3306,12 +3307,13 @@ export function LearningWindow() {
     }
     setReviewHistoryIndex(isReviewing ? currentReviewIndex - 1 : reviewSceneTrail.length - 1)
   }
+  const isCompletedModuleThreeSummary = displayedSceneId === 'module-3-mastery-summary'
+    && progress.completedCheckpointIds.includes('m3-complete')
   const openNextReviewPage = () => {
     if (!isReviewing) return
     clearPageOverlays()
-    if (displayedSceneId === 'module-2-portfolio-mastery-summary'
-      && progress.completedCheckpointIds.includes('m2-portfolio-complete')) {
-      // A finished Module 2 returns to Home Base instead of paging into Module 3.
+    if (isCompletedModuleThreeSummary || (displayedSceneId === 'module-2-portfolio-mastery-summary'
+      && progress.completedCheckpointIds.includes('m2-portfolio-complete'))) {
       setOutlineSceneId(null)
       setReviewHistoryIndex(null)
       setTeacherOpen(false)
@@ -3327,7 +3329,7 @@ export function LearningWindow() {
     const nextIndex = currentReviewIndex + 1
     setReviewHistoryIndex(nextIndex < reviewSceneTrail.length ? nextIndex : null)
   }
-  const reviewNextLabel = outlineSceneId !== null && !adjacentOutlinePage(reviewPages, displayedSceneId, 1)
+  const reviewNextLabel = !isCompletedModuleThreeSummary && outlineSceneId !== null && !adjacentOutlinePage(reviewPages, displayedSceneId, 1)
     ? 'Về trang đang học'
     : 'Tiếp tục'
   const lessonContextLabel = scene.lessonId === 'module-2'

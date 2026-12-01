@@ -271,13 +271,5 @@ export const moduleThreeScenes = {
     lessonLabel: 'MODULE 3 · TỔNG KẾT', mission: 'Đối chiếu kết quả', objective: 'Kết hợp câu trả lời với Practice hiện tại',
     panelLabel: 'KẾT QUẢ', panelStatus: 'CHỜ ĐỐI CHIẾU', tone: 'neutral', request: 'Practice và phần tổng kết đều phải hoàn thành.',
     evidence: [], dialogue: '', choices: [], assessmentGroupId: 'm3-final-assessment', assessmentSummary: true
-  },
-  'module-3-complete': {
-    lessonId: 'module-3', checkpointId: 'm3-complete', step: 5, totalSteps: 5,
-    lessonLabel: 'MODULE 3 · HOÀN THÀNH', mission: 'Sẵn sàng cho Module 4', objective: 'Module 3 đã hoàn thành',
-    panelLabel: 'BÀN GIAO MODULE 4', panelStatus: 'WEBSITE ĐÃ ĐƯỢC CHẤP NHẬN', tone: 'good',
-    request: 'Module 4 tiếp tục từ workspace và bằng chứng hiện tại.', evidence: [],
-    dialogue: 'Bạn đã hiện thực hoá implementation plan, xử lý lỗi cùng coding agent và dùng Git để làm việc an toàn hơn.',
-    highlightTerms: ['implementation plan', 'Git'], choices: [{ label: 'Tiếp tục', next: 'module-4-hosting-intro', primary: true }]
   }
 } as const satisfies Record<string, RegistrySceneContent>

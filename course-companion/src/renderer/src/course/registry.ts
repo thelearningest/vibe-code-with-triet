@@ -75,8 +75,7 @@ const rendererModules = [
         ['module-3-mastery-logs'],
         ['module-3-mastery-repeated-error'],
         ['module-3-mastery-branch'],
-        ['module-3-mastery-summary'],
-        ['module-3-complete']
+        ['module-3-mastery-summary']
       ]
     },
     scenes: moduleThreeScenes
@@ -131,6 +130,8 @@ export function validateRendererRegistry(
       sceneIds.add(sceneId)
     }
     for (const sceneId of contractScenes) {
+      // Stored receipts can still reference this retired page.
+      if (sceneId === 'module-3-complete') continue
       if (!module.scenes[sceneId as SceneId]) {
         throw new Error(`Shared scene is missing renderer content: ${sceneId}`)
       }

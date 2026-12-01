@@ -2,9 +2,11 @@ import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import {
   portfolioPackageArtifactPaths,
+  sceneCheckpoint,
   type LearnerProgress,
   type PracticeCompletionReceipt
 } from '../../shared/contracts'
+import { moduleThreeDefinition } from '../../shared/course/modules/module-3'
 import type { PortfolioPlanningEvidenceAdapter } from './portfolio-planning-evidence-adapter'
 import type { PortfolioBuildEvidenceAdapter } from './portfolio-build-evidence-adapter'
 import type { PortfolioWorkspaceRepository } from './portfolio-workspace-repository'
@@ -184,13 +186,14 @@ export class PortfolioModuleCompletionService {
         || !latestRun || latestRun.generation !== active.generation || latestRun.reviewStatus !== 'passed'
         || latestRun.completion?.submissionDigest !== active.completion.submissionDigest) throw new Error('Module 3 changed before completion')
       const sourceCheckpoint = `sha256:${approval.artifactDigests['application/source']}`
+      const moduleFourEntry = moduleThreeDefinition.completionDestination
       return this.progressRepository.completePortfolioBuild({
         schemaVersion: 1, courseRunId: progress.courseRunId, practiceId: active.practiceId, practiceVersion: active.practiceVersion,
         runId: active.runId, checkpointId: 'm3-complete', status: 'completed', completedAt: this.now().toISOString(),
         submissionDigest: active.completion.submissionDigest,
         evidenceSummary: 'Đã duyệt kết quả kiểm tra theo PRD và quan sát của người học trên phiên bản hiện tại.',
         masterySummary: 'Đã lưu năm câu trả lời tổng kết Module 3.',
-        destination: { lessonId: 'module-3', checkpointId: 'm3-complete', sceneId: 'module-3-complete' },
+        destination: { lessonId: moduleFourEntry.moduleId, checkpointId: sceneCheckpoint[moduleFourEntry.sceneId], sceneId: moduleFourEntry.sceneId },
         portfolioBuildHandoff: { schemaVersion: 2, workspace: { canonicalPath, identityDigest: approval.workspaceIdentityDigest },
           artifactDigests: approval.artifactDigests, approval, submissionDigest: active.completion.submissionDigest!, sourceCheckpoint,
           moduleFourInput: { workspacePath: canonicalPath, sourceCheckpoint } }

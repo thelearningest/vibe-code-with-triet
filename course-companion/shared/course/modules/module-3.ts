@@ -45,6 +45,7 @@ export const moduleThreeDefinition = {
     { id: 'module-3-mastery-repeated-error', checkpointId: 'm3-mastery', courseLessonId: 'm3-independent-enhancement' },
     { id: 'module-3-mastery-branch', checkpointId: 'm3-mastery', courseLessonId: 'm3-independent-enhancement' },
     { id: 'module-3-mastery-summary', checkpointId: 'm3-mastery', courseLessonId: 'm3-independent-enhancement' },
+    // Kept for persisted progress and completion receipts from earlier releases.
     { id: 'module-3-complete', checkpointId: 'm3-complete', courseLessonId: 'm3-independent-enhancement' }
   ],
   quizGroupIds: ['m3-final-assessment'],
