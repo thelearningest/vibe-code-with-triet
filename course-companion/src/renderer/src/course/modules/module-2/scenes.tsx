@@ -58,7 +58,7 @@ const instructionalScenes = {
       { label: 'PHẠM VI', value: 'Điều thuộc và chưa thuộc phiên bản đầu' },
       { label: 'KIỂM CHỨNG', value: 'Cách biết từng yêu cầu đã đạt' }
     ],
-    dialogue: 'Sau khi hoàn thành module 1, hy vọng các bạn đã hiểu hơn về cách sử dụng Codex. Tiếp theo, chúng ta sẽ cùng tìm hiểu về cách planning khi sử dụng Coding agents. Nhiều bạn mới bắt đầu code với AI thường bỏ qua phần lên kế hoạch mà nhảy thẳng vào phần thực thi.\n\n Các bạn ấy nghĩ rằng mình đang tiết kiệm thời gian, nhưng thực chất các bạn đang lầm. Nếu có một kế hoạch tốt trước khi bắt đầu xây sản phẩm. Bạn sẽ tiết kiệm được biết bao thời gian debug và sửa lại từ đầu vì không đúng ý. Tin mình đi, mình đã phạm phải sai lầm này và đã phải trả giá.',
+    dialogue: 'Sau khi hoàn thành module 1, hy vọng các bạn đã hiểu hơn về cách sử dụng Codex. Tiếp theo, chúng ta sẽ cùng tìm hiểu về cách planning khi sử dụng coding agent. Nhiều bạn mới bắt đầu code với AI thường bỏ qua phần lên kế hoạch mà nhảy thẳng vào phần thực thi.\n\nCác bạn ấy nghĩ rằng mình đang tiết kiệm thời gian, nhưng thực chất các bạn đang lầm. Nếu có một kế hoạch tốt trước khi bắt đầu xây sản phẩm, bạn sẽ tiết kiệm được biết bao thời gian debug và sửa lại từ đầu vì không đúng ý. Tin mình đi, mình đã phạm phải sai lầm này và đã phải trả giá.',
     choices: [{ label: 'Xem cách Module 2 diễn ra', next: 'module-2-prd-definition', primary: true }]
   },
   'module-2-prd-definition': {
@@ -87,7 +87,7 @@ const instructionalScenes = {
       { label: '3 · REVIEW', value: 'Tìm điểm mơ hồ, mâu thuẫn và tự ý mở rộng' },
       { label: '4 · DUYỆT', value: 'Chỉ chuyển sang plan khi bạn đồng ý' }
     ],
-    dialogue: 'Bạn có thể yêu cầu coding agent phỏng vấn mình từng câu, soạn bản nháp PRD rồi tự rà soát những điểm còn mơ hồ. Tuy nhiên, agent không được tự quyết định những điểm chính trong PRD thay bạn. Bạn cần prompt cho agents hỏi bạn cho đến khi nào cả hai đồng ý với nhau mới thôi. Sau khi PRD được duyệt, agent mới chuyển từng yêu cầu thành các bước triển khai nhỏ có cách kiểm tra.',
+    dialogue: 'Bạn có thể yêu cầu coding agent phỏng vấn mình từng câu, soạn bản nháp PRD rồi tự rà soát những điểm còn mơ hồ. Tuy nhiên, agent không được tự quyết định những điểm chính trong PRD thay bạn. Bạn cần prompt cho agent hỏi bạn cho đến khi nào cả hai đồng ý với nhau mới thôi. Sau khi PRD được duyệt, agent mới chuyển từng yêu cầu thành các bước triển khai nhỏ có cách kiểm tra.',
     choices: [{ label: 'Xem năm giai đoạn', next: 'module-2-prd-agent-workflow', primary: true }]
   },
   'module-2-prd-agent-workflow': {
@@ -124,7 +124,7 @@ const instructionalScenes = {
     lessonLabel: 'MODULE 2 · LẬP KẾ HOẠCH PORTFOLIO', mission: 'Skill Impeccable',
     objective: 'Skill Impeccable', panelLabel: '', panelStatus: '', tone: 'neutral',
     request: '', evidence: [],
-    dialogue: 'Để agent thiết kế giao diện tốt hơn, mình hay dùng thêm một skill tên là Impeccable. Impeccable là một skill (a.k.a file hướng dẫn) giúp agent thực hiện những tác vụ thiết kế một cách chuyên nghiệp hơn, sử dụng những từ vựng và workflow mà một designer thường sử dụng.\n\nMột số tác vụ bạn có thể làm với impeccable:\n\n• Bắt đầu tạo một thiết kế: $impeccable [prompt để tạo sản phẩm]; VD: $impeccable giúp tôi tạo prototype cho portfolio\n• Thấy thiết kế xấu nhưng không biết cải thiện thế nào: $impeccable critique [tên chi tiết]; VD: $impeccable critique trang giới thiệu dự án\n\nThực ra $ hay / đều có thể dùng để gọi skill, nhưng tài liệu chính thức của Impeccable dùng $ nên mình cũng sẽ tuân thủ.\n\nTẹo nữa phần thực hành bạn sẽ được hướng dẫn chi tiết hơn cách cài đặt và sử dụng skill impeccable',
+    dialogue: 'Để agent thiết kế giao diện tốt hơn, mình hay dùng thêm một skill tên là Impeccable. Impeccable là một skill (a.k.a file hướng dẫn) giúp agent thực hiện những tác vụ thiết kế một cách chuyên nghiệp hơn, sử dụng những từ vựng và workflow mà một designer thường sử dụng.\n\nMột số tác vụ bạn có thể làm với impeccable:\n\n• Bắt đầu tạo một thiết kế: $impeccable [prompt để tạo sản phẩm]; VD: $impeccable giúp tôi tạo prototype cho portfolio\n• Thấy thiết kế xấu nhưng không biết cải thiện thế nào: $impeccable critique [tên chi tiết]; VD: $impeccable critique trang giới thiệu dự án\n\nThực ra $ hay / đều có thể dùng để gọi skill, nhưng tài liệu chính thức của Impeccable dùng $ nên mình cũng sẽ tuân thủ.\n\nTẹo nữa phần thực hành bạn sẽ được hướng dẫn chi tiết hơn cách cài đặt và sử dụng skill impeccable.',
     highlightTerms: ['$impeccable giúp tôi tạo prototype cho portfolio', '$impeccable critique trang giới thiệu dự án'],
     choices: [{ label: 'Tìm hiểu implementation plan', next: 'module-2-implementation-plan-intro', primary: true }],
     showTitle: false,
@@ -137,7 +137,7 @@ const instructionalScenes = {
     panelStatus: 'TỪ TỔNG QUAN ĐẾN TỪNG BƯỚC', tone: 'neutral',
     request: 'Implementation plan ghi chi tiết các bước coding agent cần thực hiện để hiện thực hoá PRD.',
     evidence: [],
-    dialogue: 'Vậy, sau khi có PRD rồi thì làm gì? Ta sẽ tạo implementation plan.\n\nImplementation plan về căn bản sẽ viết ra những bước chi tiết để coding agent có thể hiện thực hoá PRD. Bạn có thể hiểu nếu PRD là bản kế hoạch tổng quan, thì implementation plan sẽ ghi chi tiết từng bước để thực hiện kế hoạch đó.\n\nThông thường một implementation plan sẽ được chia ra thành nhiều giai đoạn. Mỗi giai đoạn sẽ có tiêu chí hoàn thành rõ ràng.\n\nThường agent tạo PRD và Implementation plan khá tốt nên bạn chỉ cần bảo nó tạo rồi duyệt là được.\n\nPrompt mẫu sẽ được cung cấp ở phần thực hành cuối module.',
+    dialogue: 'Vậy, sau khi có PRD rồi thì làm gì? Ta sẽ tạo implementation plan.\n\nImplementation plan về căn bản sẽ viết ra những bước chi tiết để coding agent có thể hiện thực hoá PRD. Bạn có thể hiểu nếu PRD là bản kế hoạch tổng quan, thì implementation plan sẽ ghi chi tiết từng bước để thực hiện kế hoạch đó.\n\nThông thường một implementation plan sẽ được chia ra thành nhiều giai đoạn. Mỗi giai đoạn sẽ có tiêu chí hoàn thành rõ ràng.\n\nThường agent tạo PRD và implementation plan khá tốt nên bạn chỉ cần bảo nó tạo rồi duyệt là được.\n\nPrompt mẫu sẽ được cung cấp ở phần thực hành cuối module.',
     choices: [{ label: 'Tiếp tục tới Practice', next: 'module-2-portfolio-folder', primary: true }],
     showPanel: false
   },

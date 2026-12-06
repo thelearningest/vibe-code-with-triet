@@ -44,11 +44,11 @@ Teacher nói: "Mình hầu như không dùng Luna. Nhưng mình nghĩ dòng này
 
 Teacher nói: "Nhìn chung, effort càng cao thì model AI càng dành nhiều thời gian để suy nghĩ, từ đó làm việc chất lượng hơn. Tuy nhiên kèm theo đó thì nó cũng làm việc lâu hơn và cũng đốt nhiều tiền hơn."
 
-Teacher nói: "Cá nhân mình thường dùng Medium hoặc high, medium cho các tác vụ thông thường và high cho những tác vụ cần chi tiết như tạo plan, mình thường không bao giờ dùng Extra High vì chậm mà cũng không cần thiết. Bạn nên tự thử các mức effort để chọn xem mức nào phù hợp với tác vụ mà bạn muốn. Không phải cứ chọn Extra High là model tự động thông minh hơn. Đôi khi chọn Extra High khiến model overthink và đưa ra những lựa chọn ngu không cần thiết."
+Teacher nói: "Cá nhân mình thường dùng Medium hoặc High, Medium cho các tác vụ thông thường và High cho những tác vụ cần chi tiết như tạo plan, mình gần như không bao giờ dùng Extra High vì chậm mà cũng không cần thiết. Bạn nên tự thử các mức effort để chọn xem mức nào phù hợp với tác vụ mà bạn muốn. Không phải cứ chọn Extra High là model tự động thông minh hơn. Đôi khi chọn Extra High khiến model overthink và đưa ra những lựa chọn ngu không cần thiết."
 
 ### Speed
 
-Teacher nói: "Speed thì dễ thôi, nếu bạn không có gói pro 200$ thì đừng bật chế độ fast. Ngốn tiền và usage kinh khủng"
+Teacher nói: "Speed thì dễ thôi, nếu bạn không có gói Pro 200 USD thì đừng bật chế độ Fast. Ngốn tiền và usage kinh khủng."
 
 [Giữ hai trang học hiện có. Trang đầu có Tổng quan và Model; trang kế tiếp có Effort và Speed. Đặt ảnh `model-controls.png` bên trái, nội dung bên phải. Dùng mũi tên và highlight để chỉ vị trí tương ứng trên ảnh, không thêm chữ chú thích ở cột ảnh.]
 
@@ -81,9 +81,9 @@ tạo tệp này khi Learner bấm “Tạo thư mục planning”.
 Teacher giới thiệu cách sử dụng `AGENTS.md` theo hai bước: tạo `AGENTS.md`
 trong repo đang dùng hoặc tạo một tệp global tại `~/.codex`, rồi thêm những quy
 tắc hoặc thông tin muốn coding agent nhớ, như tổng quan dự án, phong cách code,
-phong cách kiểm tra code và các quy tắc bảo mật. Teacher nói: "Về căn bản, bạn
-không có thông tin nào là bắt buộc phải thêm vào `AGENTS.md`, cứ nghĩ đơn giản
-rằng coding agents là intern, và bạn đang tạo ra một tài liệu để intern có thể
+phong cách kiểm tra code và các quy tắc bảo mật. Teacher nói: "Vậy, có
+thông tin nào là bắt buộc phải thêm vào `AGENTS.md` không? Không, bạn muốn thêm
+gì tuỳ bạn. Cứ nghĩ đơn giản rằng coding agents là intern, và bạn đang tạo ra một tài liệu để intern có thể
 tự đọc mỗi khi làm dự án, vì bạn không muốn kè kè giám sát nó mãi."
 
 Teacher nói: "Thông thường ta dùng `AGENTS.md` để dạy cho model làm theo những

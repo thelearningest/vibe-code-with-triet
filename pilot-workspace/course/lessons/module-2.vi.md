@@ -2,7 +2,7 @@
 
 ## Phần 1 — Tại sao cần planning trước khi code với AI?
 
-Sau khi hoàn thành module 1, hy vọng các bạn đã hiểu hơn về cách sử dụng Codex. Đầu tiên, chúng ta sẽ cùng tìm hiểu về cách planning khi sử dụng Coding agents. Nhiều bạn mới bắt đầu code với AI thường bỏ qua phần lên kế hoạch mà nhảy thẳng vào phần thực thi. Các bạn ấy nghĩ rằng mình đang tiết kiệm thời gian, nhưng thực chất các bạn đang lầm. Nếu có một kế hoạch tốt trước khi bắt đầu xây sản phẩm. Bạn sẽ tiết kiệm được biết bao thời gian debug và sửa lại từ đầu vì không đúng ý. Tin mình đi, mình đã phạm phải sai lầm này và đã phải trả giá.
+Sau khi hoàn thành module 1, hy vọng các bạn đã hiểu hơn về cách sử dụng Codex. Đầu tiên, chúng ta sẽ cùng tìm hiểu về cách planning khi sử dụng coding agent. Nhiều bạn mới bắt đầu code với AI thường bỏ qua phần lên kế hoạch mà nhảy thẳng vào phần thực thi. Các bạn ấy nghĩ rằng mình đang tiết kiệm thời gian, nhưng thực chất các bạn đang lầm. Nếu có một kế hoạch tốt trước khi bắt đầu xây sản phẩm, bạn sẽ tiết kiệm được biết bao thời gian debug và sửa lại từ đầu vì không đúng ý. Tin mình đi, mình đã phạm phải sai lầm này và đã phải trả giá.
 
 Vậy, như thế nào là một kế hoạch tốt?
 
@@ -58,7 +58,7 @@ Một số tác vụ bạn có thể làm với impeccable:
 
 Thực ra `$` hay `/` đều có thể dùng để gọi skill, nhưng tài liệu chính thức của Impeccable dùng `$` nên mình cũng sẽ tuân thủ.
 
-Tẹo nữa phần thực hành bạn sẽ được hướng dẫn chi tiết hơn cách cài đặt và sử dụng skill impeccable
+Tẹo nữa phần thực hành bạn sẽ được hướng dẫn chi tiết hơn cách cài đặt và sử dụng skill impeccable.
 
 ## Phần 4 — Đọc một implementation plan mẫu
 
@@ -71,7 +71,7 @@ thì implementation plan sẽ ghi chi tiết từng bước để thực hiện 
 Thông thường một implementation plan sẽ được chia ra thành nhiều giai đoạn. Mỗi
 giai đoạn sẽ có tiêu chí hoàn thành rõ ràng.
 
-Thường agent tạo PRD và Implementation plan khá tốt nên bạn chỉ cần bảo nó tạo
+Thường agent tạo PRD và implementation plan khá tốt nên bạn chỉ cần bảo nó tạo
 rồi duyệt là được.
 
 Plan mẫu đầy đủ nằm tại

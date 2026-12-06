@@ -66,7 +66,7 @@ const instructionalScenes = {
     objective: 'Có portfolio trên mạng để chia sẻ', panelLabel: 'CÙNG THỰC HÀNH',
     panelStatus: 'SẴN SÀNG THỰC HÀNH', tone: 'neutral',
     request: 'Dùng portfolio và tài khoản của bạn để thực hành cùng Codex.', evidence: [],
-    dialogue: 'Bây giờ, hãy chuyển sang Codex để đưa portfolio của bạn lên mạng theo hướng dẫn vừa học. Khi bạn có một portfolio mở được bằng đường link để gửi cho người khác xem, bạn đã đạt mục tiêu của Module 4 rồi. Không có bài kiểm tra cuối phần này.',
+    dialogue: 'Bây giờ, hãy chuyển sang Codex để thực hành nào!',
     choices: [{ label: 'Mở Practice phát hành', action: 'practice', primary: true }]
   },
   'module-4-complete': {

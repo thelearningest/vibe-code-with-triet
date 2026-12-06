@@ -122,8 +122,8 @@ export function ModelLessonBoard({ busy, canOpenPreviousPage, initialTopic, kind
                   ? paragraph.split(/\b(Astra|Sol|Terra|Luna)\b/g).map((part, partIndex) =>
                     /^(Astra|Sol|Terra|Luna)$/.test(part) ? <strong key={partIndex}>{part}</strong> : part)
                   : topic === 'effort'
-                    ? paragraph.split(/\b(Extra High|Medium|medium|high)\b/g).map((part, partIndex) =>
-                      /^(Extra High|Medium|medium|high)$/.test(part) ? <strong key={partIndex}>{part}</strong> : part)
+                    ? paragraph.split(/\b(Extra High|Medium|medium|High|high)\b/g).map((part, partIndex) =>
+                      /^(Extra High|Medium|medium|High|high)$/.test(part) ? <strong key={partIndex}>{part}</strong> : part)
                     : paragraph}</p>
               ))}
             </div>

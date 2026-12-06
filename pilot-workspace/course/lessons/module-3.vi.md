@@ -136,9 +136,7 @@ Ngoài ra, hãy cẩn thận khi bảo agent đọc nội dung lạ, như một 
 
 ## Đưa portfolio lên GitHub
 
-Bạn đã biết Git lưu lịch sử thay đổi trên máy, còn GitHub giữ thêm một bản trên mạng. Giờ mình làm thật nhé: tạo tài khoản GitHub và đưa portfolio của bạn lên đó.
-
-Trước khi đưa lên, agent sẽ kiểm tra để chắc code không có secret, đúng như phần bảo mật vừa học. Module 4 sẽ dùng chính bản trên GitHub này để đưa website lên mạng.
+Tiếp theo, chúng ta sẽ cùng thực hành tạo tài khoản và đưa repo của bạn lên GitHub.
 
 ### Thực hành: đưa portfolio lên GitHub
 

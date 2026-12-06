@@ -58,11 +58,11 @@ Mình hầu như không dùng Luna. Nhưng mình nghĩ dòng này có thể hữ
 
 Nhìn chung, effort càng cao thì model AI càng dành nhiều thời gian để suy nghĩ, từ đó làm việc chất lượng hơn. Tuy nhiên kèm theo đó thì nó cũng làm việc lâu hơn và cũng đốt nhiều tiền hơn.
 
-Cá nhân mình thường dùng Medium hoặc high, medium cho các tác vụ thông thường và high cho những tác vụ cần chi tiết như tạo plan, mình thường không bao giờ dùng Extra High vì chậm mà cũng không cần thiết. Bạn nên tự thử các mức effort để chọn xem mức nào phù hợp với tác vụ mà bạn muốn. Không phải cứ chọn Extra High là model tự động thông minh hơn. Đôi khi chọn Extra High khiến model overthink và đưa ra những lựa chọn ngu không cần thiết.
+Cá nhân mình thường dùng Medium hoặc High, Medium cho các tác vụ thông thường và High cho những tác vụ cần chi tiết như tạo plan, mình gần như không bao giờ dùng Extra High vì chậm mà cũng không cần thiết. Bạn nên tự thử các mức effort để chọn xem mức nào phù hợp với tác vụ mà bạn muốn. Không phải cứ chọn Extra High là model tự động thông minh hơn. Đôi khi chọn Extra High khiến model overthink và đưa ra những lựa chọn ngu không cần thiết.
 
 ## Speed
 
-Speed thì dễ thôi, nếu bạn không có gói pro 200$ thì đừng bật chế độ fast. Ngốn tiền và usage kinh khủng
+Speed thì dễ thôi, nếu bạn không có gói Pro 200 USD thì đừng bật chế độ Fast. Ngốn tiền và usage kinh khủng.
 
 ## Làm sao để agent ghi nhớ một thông tin?
 
@@ -100,13 +100,13 @@ giải thích cách Codex tìm và kết hợp các tệp hướng dẫn.
 
    Bạn có thể tạo file `AGENTS.md` ngay trong folder của repo bạn đang muốn sử
    dụng. Hoặc bạn cũng có thể tạo một file global `AGENTS.md` (tại đường dẫn
-   `~/.codex`). Tệp .md chỉ đơn giản markdown - là một định dạng text mà agent
-   rất thích đọc. Bạn chỉ cần nhờ codex tạo `AGENTS.md` là được. Trong bài thực
-   hành của khoá học mình sẽ tạo sẵn một file `AGENTS.md` cho bạn sử dụng
+   `~/.codex`). Tệp .md chỉ đơn giản là markdown - một định dạng text mà agent
+   rất thích đọc. Bạn chỉ cần nhờ Codex tạo `AGENTS.md` là được. Trong bài thực
+   hành của khoá học mình sẽ tạo sẵn một file `AGENTS.md` cho bạn sử dụng.
 
 2. Thêm những quy tắc/thông tin mà bạn muốn coding agents nhớ
 
-   Một số điều bạn có thể thêm vào `AGENTS.md`
+   Một số điều bạn có thể thêm vào `AGENTS.md`:
 
    - tổng quan dự án
    - phong cách code
@@ -115,8 +115,8 @@ giải thích cách Codex tìm và kết hợp các tệp hướng dẫn.
 
    …
 
-Về căn bản, bạn không có thông tin nào là bắt buộc phải thêm vào `AGENTS.md`, cứ
-nghĩ đơn giản rằng coding agents là intern, và bạn đang tạo ra một tài liệu để
+Vậy, có thông tin nào là bắt buộc phải thêm vào `AGENTS.md` không? Không, bạn
+muốn thêm gì tuỳ bạn. Cứ nghĩ đơn giản rằng coding agents là intern, và bạn đang tạo ra một tài liệu để
 intern có thể tự đọc mỗi khi làm dự án, vì bạn không muốn kè kè giám sát nó mãi.
 
 ## Skill là gì?

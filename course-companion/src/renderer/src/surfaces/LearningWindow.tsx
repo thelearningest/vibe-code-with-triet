@@ -1804,11 +1804,11 @@ function GuidanceLessonBoard({
             <div className="pixel-agents-levels">
               <article>
                 <h2>1. Tạo <code>AGENTS.md</code></h2>
-                <p>Bạn có thể tạo file <code>AGENTS.md</code> ngay trong folder của repo bạn đang muốn sử dụng. Hoặc bạn cũng có thể tạo một file global <code>AGENTS.md</code> (tại đường dẫn <code>~/.codex</code>). Tệp .md chỉ đơn giản là markdown - một định dạng text mà agent rất thích đọc. Bạn chỉ cần nhờ codex tạo <code>AGENTS.md</code> là được. Trong bài thực hành của khoá học mình sẽ tạo sẵn một file <code>AGENTS.md</code> cho bạn sử dụng</p>
+                <p>Bạn có thể tạo file <code>AGENTS.md</code> ngay trong folder của repo bạn đang muốn sử dụng. Hoặc bạn cũng có thể tạo một file global <code>AGENTS.md</code> (tại đường dẫn <code>~/.codex</code>). Tệp .md chỉ đơn giản là markdown - một định dạng text mà agent rất thích đọc. Bạn chỉ cần nhờ Codex tạo <code>AGENTS.md</code> là được. Trong bài thực hành của khoá học mình sẽ tạo sẵn một file <code>AGENTS.md</code> cho bạn sử dụng.</p>
               </article>
               <article>
                 <h2>2. Thêm những quy tắc/thông tin mà bạn muốn coding agents nhớ</h2>
-                <p>Một số điều bạn có thể thêm vào <code>AGENTS.md</code></p>
+                <p>Một số điều bạn có thể thêm vào <code>AGENTS.md</code>:</p>
                 <ul className="pixel-agents-usage__list">
                   <li>tổng quan dự án</li>
                   <li>phong cách code</li>
@@ -1818,7 +1818,7 @@ function GuidanceLessonBoard({
                 <p>…</p>
               </article>
             </div>
-            <p className="pixel-guidance-board__note"> Vậy, có thông tin nào là bắt buộc phải thêm vào AGENTS.MD không? Không, bạn muốn thêm gì tuỳ bạn. Cứ nghĩ đơn giản rằng coding agents là intern, và bạn đang tạo ra một tài liệu để intern có thể tự đọc mỗi khi làm dự án, vì bạn không muốn kè kè giám sát nó mãi.</p>
+            <p className="pixel-guidance-board__note"> Vậy, có thông tin nào là bắt buộc phải thêm vào AGENTS.md không? Không, bạn muốn thêm gì tuỳ bạn. Cứ nghĩ đơn giản rằng coding agents là intern, và bạn đang tạo ra một tài liệu để intern có thể tự đọc mỗi khi làm dự án, vì bạn không muốn kè kè giám sát nó mãi.</p>
           </>
         ) : kind === 'skills' ? (
           <>

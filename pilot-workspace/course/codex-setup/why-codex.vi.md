@@ -1,4 +1,4 @@
-Cuối cùng là Codex, Codex có thể làm hầu hết những tác vụ mà chat và work làm, nhưng điểm khiến nó khác biệt là khả năng kiểm soát chi tiết kỹ thuật.
+Cuối cùng là Codex. Codex có thể làm hầu hết những tác vụ mà chat và work làm, nhưng điểm khiến nó khác biệt là khả năng kiểm soát chi tiết kỹ thuật.
 
 Quay lại ví dụ mua hàng online, nếu bạn thấy lười prompt cho agent shopping mỗi ngày quá, bạn có thể dùng Codex để tạo automation pipeline giúp agent tự động shopping mỗi ngày. Thậm chí bạn cũng có thể tạo hẳn một app để quản lý mua hàng và chi tiêu.
 
