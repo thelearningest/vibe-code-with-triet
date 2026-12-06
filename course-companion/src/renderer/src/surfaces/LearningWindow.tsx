@@ -81,6 +81,7 @@ import { DesignReferenceDialogue } from '../components/DesignReferenceDialogue'
 import { PortfolioWorkspacePicker } from '../components/PortfolioWorkspacePicker'
 import { GitHubPracticeGuide } from '../components/GitHubPracticeGuide'
 import { PortfolioPublishGuide } from '../components/PortfolioPublishGuide'
+import { CourseCertificate } from '../components/CourseCertificate'
 import { HighlightedDialogue } from '../components/HighlightedDialogue'
 import { adjacentOutlinePage, courseOutline, hasModuleFourCompletion, outlineSectionIndex, reviewableOutlinePages, reviewTrail } from '../../../../shared/course/outline'
 import {
@@ -3436,10 +3437,11 @@ export function LearningWindow() {
   const githubRepository = verifiedGitHubRepository ?? progress.decisions.portfolioGitHubRepository
   const isModuleOneOpening = displayedSceneId === 'module-1-chat-work' || displayedSceneId === 'module-1-why-codex'
   const isPublishPractice = displayedSceneId === 'module-4-portfolio-practice'
+  const isCourseComplete = displayedSceneId === 'module-4-complete'
   const publishedPortfolioUrl = progress.moduleFourPublication?.courseRunId === progress.courseRunId
     ? progress.moduleFourPublication.url
     : undefined
-  const standaloneReadingPage = isModuleOneOpening || isVercelTutorial || isGitHubPractice || isPublishPractice
+  const standaloneReadingPage = isModuleOneOpening || isVercelTutorial || isGitHubPractice || isPublishPractice || isCourseComplete
   const canExpandLessonVisual = scene.lessonId !== 'intro'
   const canShowSceneMedia = !assessmentQuestion && !scene.assessmentSummary
   const usesPairedLessonNavigation = isReviewing || (!assessmentQuestion && !scene.assessmentSummary)
@@ -3666,6 +3668,10 @@ export function LearningWindow() {
             setReviewHistoryIndex(null)
           }}
         />
+      ) : null}
+
+      {isCourseComplete ? (
+        <CourseCertificate key={progress.courseRunId} progress={progress} />
       ) : null}
 
       {modelLessonBoardKind && lessonVisual ? (

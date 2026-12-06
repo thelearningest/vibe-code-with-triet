@@ -1,0 +1,343 @@
+/* Final course completion celebration & certificate generator for module-4-complete. */
+.pixel-learning-shell[data-scene-id="module-4-complete"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--obsidian-canvas);
+}
+
+.pixel-learning-shell[data-scene-id="module-4-complete"] .pixel-scene-world {
+  display: none;
+}
+
+.pixel-learning-shell[data-scene-id="module-4-complete"] .pixel-lesson-navigation {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 1180px);
+  margin: 0 auto 20px;
+  padding: 0 24px;
+}
+
+.course-cert-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1 0 auto;
+  width: 100%;
+  padding: clamp(20px, 3vw, 36px) clamp(16px, 3vw, 32px);
+  display: grid;
+  place-items: center;
+  font-family: var(--app-font);
+  color: var(--pixel-white);
+}
+
+/* ---------- Bước 1: chúc mừng ---------- */
+.course-cert-celebrate {
+  isolation: isolate;
+  text-align: center;
+  overflow: hidden;
+}
+
+.course-cert-celebrate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 46%, rgba(255, 214, 102, .16), transparent 52%);
+  opacity: 0;
+  animation: course-cert-glow 1.6s ease-out .2s forwards;
+}
+
+.course-cert-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.course-cert-sparkles span {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--pixel-yellow);
+  opacity: 0;
+  animation: course-cert-sparkle 2.8s ease-in-out infinite;
+}
+
+.course-cert-celebrate__inner {
+  max-width: 760px;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
+.course-cert-celebrate__seal {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid var(--pixel-yellow);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, rgba(255, 214, 102, .16), rgba(12, 10, 5, .94));
+  box-shadow: 0 0 0 8px rgba(255, 214, 102, .08), 0 0 60px rgba(255, 214, 102, .25);
+}
+
+.course-cert-celebrate__seal img {
+  position: absolute;
+  width: 166.7%;
+  height: auto;
+  left: -38.5%;
+  top: -6%;
+  image-rendering: pixelated;
+  display: block;
+  pointer-events: none;
+}
+
+.course-cert-celebrate__eyebrow {
+  margin: 0;
+  color: var(--pixel-yellow);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .24em;
+}
+
+.course-cert-celebrate__title {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1.15;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.course-cert-celebrate__title em {
+  font-style: normal;
+  color: var(--pixel-yellow);
+}
+
+.course-cert-celebrate__lead {
+  margin: 0;
+  max-width: 580px;
+  color: var(--pixel-muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.course-cert-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: course-cert-rise .8s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+.course-cert-reveal--1 { animation-delay: .15s; }
+.course-cert-reveal--2 { animation-delay: .55s; }
+.course-cert-reveal--3 { animation-delay: .95s; }
+.course-cert-reveal--4 { animation-delay: 1.5s; }
+.course-cert-reveal--5 { animation-delay: 2.1s; }
+.course-cert-reveal--a { animation-delay: .05s; }
+.course-cert-reveal--b { animation-delay: .2s; }
+
+.course-cert-btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--obsidian-radius-control);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform .15s ease, background-color .15s ease, opacity .15s ease;
+}
+
+.course-cert-btn:focus-visible {
+  outline: 2px solid var(--pixel-yellow);
+  outline-offset: 3px;
+}
+
+.course-cert-btn--primary {
+  background: var(--pixel-yellow);
+  color: #000;
+}
+
+.course-cert-btn--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #ffe08a;
+}
+
+.course-cert-btn--primary:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
+.course-cert-btn--ghost {
+  background: transparent;
+  color: var(--pixel-muted);
+  border-color: var(--obsidian-line-soft);
+}
+
+.course-cert-btn--ghost:hover {
+  color: var(--pixel-white);
+  border-color: var(--obsidian-line);
+}
+
+/* ---------- Bước 2: điền tên và tải ---------- */
+.course-cert-claim {
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.course-cert-panel {
+  background: var(--obsidian-surface-raised);
+  border: 1px solid var(--obsidian-line-soft);
+  border-radius: var(--obsidian-radius-panel);
+  box-shadow: var(--obsidian-shadow);
+}
+
+.course-cert-form {
+  padding: 28px;
+  display: grid;
+  gap: 20px;
+}
+
+.course-cert-form__eyebrow {
+  margin: 0;
+  color: var(--pixel-yellow);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.course-cert-form__title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.course-cert-field {
+  display: grid;
+  gap: 8px;
+}
+
+.course-cert-field label {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.course-cert-field input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  background: rgba(0, 0, 0, .5);
+  color: var(--pixel-white);
+  border: 1px solid var(--obsidian-line);
+  border-radius: var(--obsidian-radius-control);
+  font-size: 17px;
+}
+
+.course-cert-field input::placeholder {
+  color: rgba(255, 255, 255, .35);
+}
+
+.course-cert-field input:focus-visible {
+  outline: none;
+  border-color: var(--pixel-yellow);
+  box-shadow: 0 0 0 3px rgba(255, 214, 102, .22);
+}
+
+.course-cert-field__hint {
+  margin: 0;
+  color: var(--pixel-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.course-cert-form__actions {
+  display: grid;
+  gap: 10px;
+}
+
+.course-cert-form__actions .course-cert-btn {
+  width: 100%;
+}
+
+.course-cert-status {
+  min-height: 22px;
+  margin: 0;
+  color: var(--pixel-yellow);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.course-cert-preview {
+  padding: 14px;
+}
+
+.course-cert-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 1130;
+  border-radius: 10px;
+}
+
+@media (max-width: 860px) {
+  .course-cert-claim {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .course-cert-preview {
+    order: -1;
+    padding: 10px;
+  }
+
+  .course-cert-form {
+    padding: 22px;
+  }
+
+  .course-cert-celebrate__lead {
+    font-size: 16px;
+  }
+}
+
+@keyframes course-cert-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes course-cert-glow {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes course-cert-sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(.4);
+  }
+  50% {
+    opacity: .85;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-cert-reveal,
+  .course-cert-celebrate::before {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .course-cert-sparkles {
+    display: none;
+  }
+}
