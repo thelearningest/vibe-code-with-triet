@@ -64,7 +64,7 @@ Cơ mà dùng nó để thử nghiệm thì vẫn tốt, không chỉ với port
 
 ## Thực hành phát hành portfolio
 
-Bây giờ, hãy chuyển sang Codex để đưa portfolio của bạn lên mạng theo hướng dẫn vừa học. Khi bạn có một portfolio mở được bằng đường link để gửi cho người khác xem, bạn đã đạt mục tiêu của Module 4 rồi. Không có bài kiểm tra cuối phần này.
+Bây giờ, hãy chuyển sang Codex để thực hành nào!
 
 ## Trạng thái bản duyệt nội dung
 
