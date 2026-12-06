@@ -80,8 +80,9 @@ import {
 import { DesignReferenceDialogue } from '../components/DesignReferenceDialogue'
 import { PortfolioWorkspacePicker } from '../components/PortfolioWorkspacePicker'
 import { GitHubPracticeGuide } from '../components/GitHubPracticeGuide'
+import { PortfolioPublishGuide } from '../components/PortfolioPublishGuide'
 import { HighlightedDialogue } from '../components/HighlightedDialogue'
-import { adjacentOutlinePage, courseOutline, outlineSectionIndex, reviewableOutlinePages, reviewTrail } from '../../../../shared/course/outline'
+import { adjacentOutlinePage, courseOutline, hasModuleFourCompletion, outlineSectionIndex, reviewableOutlinePages, reviewTrail } from '../../../../shared/course/outline'
 import {
   registryLessonDefinitions,
   registryLessonPages,
@@ -1412,6 +1413,7 @@ function previewProgress(update: ProgressUpdate, previous?: LearnerProgress): Le
     courseRunId: previous?.courseRunId ?? `preview-${Date.now()}`,
     startedAt: previous?.startedAt ?? timestamp,
     practiceCompletions: previous?.practiceCompletions ?? [],
+    ...(previous?.moduleFourPublication ? { moduleFourPublication: previous.moduleFourPublication } : {}),
     updatedAt: timestamp
   }
 }
@@ -3137,8 +3139,7 @@ export function LearningWindow() {
         || progress.sceneId === 'module-1-setup-checklist'
         || progress.sceneId === 'module-2-portfolio-practice'
         || progress.sceneId === 'module-3-first-build'
-        || progress.sceneId === 'module-3-pre-practice-summary'
-        || progress.sceneId === 'module-4-portfolio-practice') {
+        || progress.sceneId === 'module-3-pre-practice-summary') {
         setBusy(true)
         setOutlineSceneId(null)
         setReviewHistoryIndex(null)
@@ -3434,7 +3435,11 @@ export function LearningWindow() {
   // Saved when the learner continues; kept in state until then so a passed check is not lost.
   const githubRepository = verifiedGitHubRepository ?? progress.decisions.portfolioGitHubRepository
   const isModuleOneOpening = displayedSceneId === 'module-1-chat-work' || displayedSceneId === 'module-1-why-codex'
-  const standaloneReadingPage = isModuleOneOpening || isVercelTutorial || isGitHubPractice
+  const isPublishPractice = displayedSceneId === 'module-4-portfolio-practice'
+  const publishedPortfolioUrl = progress.moduleFourPublication?.courseRunId === progress.courseRunId
+    ? progress.moduleFourPublication.url
+    : undefined
+  const standaloneReadingPage = isModuleOneOpening || isVercelTutorial || isGitHubPractice || isPublishPractice
   const canExpandLessonVisual = scene.lessonId !== 'intro'
   const canShowSceneMedia = !assessmentQuestion && !scene.assessmentSummary
   const usesPairedLessonNavigation = isReviewing || (!assessmentQuestion && !scene.assessmentSummary)
@@ -3646,6 +3651,20 @@ export function LearningWindow() {
           verifiedRepository={githubRepository}
           onVerified={setVerifiedGitHubRepository}
           api={window.courseCompanion}
+        />
+      ) : null}
+
+      {isPublishPractice ? (
+        <PortfolioPublishGuide
+          key={progress.courseRunId}
+          dialogue={scene.dialogue ?? ''}
+          savedUrl={publishedPortfolioUrl}
+          api={window.courseCompanion}
+          onCompleted={(updated) => {
+            setProgress(updated)
+            setOutlineSceneId(null)
+            setReviewHistoryIndex(null)
+          }}
         />
       ) : null}
 
@@ -3882,7 +3901,7 @@ export function LearningWindow() {
               {scene.choices.map((choice) => (
                 <button
                   className={`pixel-choice${scene.choices.length === 1 && choice.primary ? ' is-primary' : ''}${scene.choices.length === 1 && choice.danger ? ' is-danger' : ''}`}
-                  disabled={busy || (isGitHubPractice && !githubRepository)}
+                  disabled={busy || (isGitHubPractice && !githubRepository) || (isPublishPractice && !hasModuleFourCompletion(progress))}
                   key={choice.label}
                   type="button"
                   onClick={() => void choose(isGitHubPractice && githubRepository
@@ -3906,8 +3925,6 @@ export function LearningWindow() {
               }
             : progress.sceneId === 'module-2-portfolio-practice'
               ? { practiceId: 'm2-portfolio-planning', practiceVersion: '2.0.0' }
-              : progress.sceneId === 'module-4-portfolio-practice'
-                ? { practiceId: 'm4-portfolio-release', practiceVersion: '1.0.0' }
               : { practiceId: 'm3-portfolio-build', practiceVersion: portfolioBuildVersion }}
           firstBuild={firstBuildPage}
           courseRunId={progress.courseRunId}

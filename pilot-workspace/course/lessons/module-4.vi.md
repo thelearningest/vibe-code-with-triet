@@ -64,7 +64,9 @@ Cơ mà dùng nó để thử nghiệm thì vẫn tốt, không chỉ với port
 
 ## Thực hành phát hành portfolio
 
-Bây giờ, hãy chuyển sang Codex để thực hành nào!
+Bây giờ, hãy chuyển sang Vercel để thực hành publish portfolio của bạn.
+
+Nếu bạn muốn dùng cách khác, ví dụ Sites, bạn cứ làm theo cách của mình. Sau đó, dán link cuối cùng vào ô "Dán link đã publish" ở bước 3 là được.
 
 ## Trạng thái bản duyệt nội dung
 

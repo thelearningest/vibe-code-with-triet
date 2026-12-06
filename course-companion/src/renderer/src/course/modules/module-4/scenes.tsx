@@ -58,7 +58,7 @@ const instructionalScenes = {
     request: 'Một cách khác: Sites', evidence: [],
     dialogue: "Ngoài ra, có một cách khác nữa để đăng portfolio của bạn lên mạng cho người khác xem, đó là dùng tính năng Sites của ChatGPT.\n\nNgay sau khi hoàn thành portfolio, bạn chỉ cần bảo agent là \"Đưa portfolio của tôi lên mạng, dùng @site\".\n\nSau khi nó đưa lên mạng rồi thì chuyển quyền riêng tư thành chia sẻ với mọi người là được. Mình thấy lúc mới ra thì Sites cũng hơi chập chờn, lúc được lúc không, không biết bây giờ thì sao.\n\nCơ mà dùng nó để thử nghiệm thì vẫn tốt, không chỉ với portfolio mà với sản phẩm web nào sau này của bạn cũng thế. Chỉ cần làm xong first draft thôi là bạn đã có thể gửi cho người khác để nhận xét luôn rồi.",
     highlightTerms: ['Đưa portfolio của tôi lên mạng, dùng @site'],
-    choices: [{ label: 'Tiếp tục', next: 'module-4-portfolio-practice', primary: true }]
+    choices: [{ label: 'Chuyển sang trang thực hành', next: 'module-4-portfolio-practice', primary: true, preservePrimaryLabel: true }]
   },
   'module-4-portfolio-practice': {
     lessonId: 'module-4', checkpointId: 'm4-portfolio-release', step: 5, totalSteps: 5,
@@ -66,8 +66,8 @@ const instructionalScenes = {
     objective: 'Có portfolio trên mạng để chia sẻ', panelLabel: 'CÙNG THỰC HÀNH',
     panelStatus: 'SẴN SÀNG THỰC HÀNH', tone: 'neutral',
     request: 'Dùng portfolio và tài khoản của bạn để thực hành cùng Codex.', evidence: [],
-    dialogue: 'Bây giờ, hãy chuyển sang Codex để thực hành nào!',
-    choices: [{ label: 'Mở Practice phát hành', action: 'practice', primary: true }]
+    dialogue: "Bây giờ, hãy chuyển sang Vercel để thực hành publish portfolio của bạn.\n\nNếu bạn muốn dùng cách khác, ví dụ Sites, bạn cứ làm theo cách của mình. Sau đó, dán link cuối cùng vào ô \"Dán link đã publish\" ở bước 3 là được.",
+    choices: [{ label: 'Tiếp tục', next: 'module-4-complete', primary: true }]
   },
   'module-4-complete': {
     lessonId: 'module-4', checkpointId: 'm4-complete', step: 5, totalSteps: 5,

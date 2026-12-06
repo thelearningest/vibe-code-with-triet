@@ -70,6 +70,8 @@ import { PortfolioPlanningEvidenceAdapter } from './portfolio-planning-evidence-
 import { PortfolioBuildEvidenceAdapter } from './portfolio-build-evidence-adapter'
 import { PortfolioReleaseEvidenceAdapter } from './portfolio-release-evidence-adapter'
 import { checkModuleThreeFinish, checkPortfolioGitHubRepository } from './portfolio-github-check'
+import { PublicPortfolioUrlVerifier } from './public-portfolio-url'
+import { checkPublishedPortfolio, completeModuleFourPublication } from './published-portfolio-check'
 import { recordedPortfolioPlanningHandoff } from './portfolio-local-files'
 import { finishModuleThreePractice } from './module-three-finish'
 import { portfolioPlanningHandoffIsCurrent } from './portfolio-planning-handoff-validation'
@@ -434,13 +436,16 @@ async function loadPortfolioReleaseContinuation() {
   return { task: source.binding, workspace: handoff.workspace, sourceCheckpoint: handoff.sourceCheckpoint }
 }
 const simulatedReleaseUrl = useTestCodexGateway ? process.env.COURSE_COMPANION_TEST_PUBLIC_PORTFOLIO_URL : undefined
-const portfolioReleaseEvidenceAdapter = new PortfolioReleaseEvidenceAdapter(loadPortfolioReleaseContinuation,
-  simulatedReleaseUrl ? { async verify(url) {
+const publicUrlVerifier = simulatedReleaseUrl ? {
+  async verify(url: string) {
     const matched = url === simulatedReleaseUrl
     return { url, finalUrl: matched ? url : null, reachable: matched, status: matched ? 200 : null,
       checkedAt: new Date().toISOString(), textExcerpt: 'Disposable simulated public portfolio observation; not live provider evidence.',
       ...(matched ? {} : { error: 'Simulated URL mismatch' }) }
-  } } : undefined)
+  }
+} : new PublicPortfolioUrlVerifier()
+const checkPublication = (link: string) => checkPublishedPortfolio(link, publicUrlVerifier)
+const portfolioReleaseEvidenceAdapter = new PortfolioReleaseEvidenceAdapter(loadPortfolioReleaseContinuation, publicUrlVerifier)
 const evidenceAdapters = new PracticeEvidenceAdapterRegistry([
   new CodexConfigurationEvidenceAdapter(practiceEvidenceActivity),
   new PlanningPackageEvidenceAdapter(practiceEvidenceActivity),
@@ -975,6 +980,16 @@ function registerIpcHandlers(): void {
     const portfolio = await loadModuleThreePortfolio()
     return portfolio ? checkPortfolioGitHubRepository(portfolio.handoff.workspace.canonicalPath, link) : { status: 'unavailable' as const }
   })
+
+  // Module 4: opens the pasted link from outside like a visitor. Saves nothing.
+  ipcMain.handle('course:check-published-portfolio', async (_event, link: unknown) => {
+    if (typeof link !== 'string' || link.length > 2048) return { status: 'invalid-link' as const }
+    return checkPublication(link)
+  })
+
+  // Module 4 submit: checks the link again here, so the page cannot claim a pass, and saves only when it passes.
+  ipcMain.handle('course:complete-module-four-publication', async (_event, link: unknown, approved: unknown) =>
+    completeModuleFourPublication(link, approved, { check: checkPublication, progress: progressRepository }))
 
   // Reads the repository saved by the GitHub practice from progress; the renderer sends nothing.
   const checkModuleThreeFinishNow = async () => {

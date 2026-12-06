@@ -23,6 +23,7 @@ import {
   type CourseLessonId,
   type CheckpointId,
   type LearnerProgress,
+  type ModuleFourPublication,
   type LessonId,
   type PracticeCompletionReceipt,
   type PracticeEvent,
@@ -32,6 +33,7 @@ import {
   type SceneId
 } from '../../shared/contracts'
 import { moduleThreeDefinition } from '../../shared/course/modules/module-3'
+import { hasModuleFourCompletion } from '../../shared/course/outline'
 import { isApprovedCodexConfiguration } from './practice-task-policy'
 
 const checkpointSet = new Set<string>(checkpointIds)
@@ -779,9 +781,16 @@ export function isLearnerProgress(value: unknown): value is LearnerProgress {
     || value.practiceCompletions.length > 100
     || !value.practiceCompletions.every(isPracticeCompletionReceipt)
     || new Set(value.practiceCompletions.map(completionKey)).size !== value.practiceCompletions.length) return false
+  if (value.moduleFourPublication !== undefined && !isModuleFourPublication(value.moduleFourPublication)) return false
   const practice = value.practice
   if (!isProgressUpdate(value)) return false
   return isPracticeState(practice)
+}
+
+function isModuleFourPublication(value: unknown): value is ModuleFourPublication {
+  if (!isRecord(value) || Object.keys(value).length !== 3) return false
+  if (!SAFE_ID.test(String(value.courseRunId)) || !isIsoDate(value.checkedAt)) return false
+  return typeof value.url === 'string' && value.url.length <= 2048 && value.url.startsWith('https://')
 }
 
 function normalizeCurrentModuleTwoOrder(raw: Record<string, unknown>): Record<string, unknown> {
@@ -937,12 +946,8 @@ export class ProgressRepository {
     assertPortfolioMasteryGate(update, current.status === 'valid' ? current.progress : null)
     assertModuleThreeUnlockGate(update, current.status === 'valid' ? current.progress : null)
     assertModuleFourUnlockGate(update, current.status === 'valid' ? current.progress : null)
-    if (update.sceneId === 'module-4-complete' && (current.status !== 'valid'
-      || !current.progress.completedCheckpointIds.includes('m4-portfolio-release')
-      || !current.progress.practiceCompletions.some((receipt) => receipt.courseRunId === current.progress.courseRunId
-        && receipt.practiceId === 'm4-portfolio-release' && receipt.practiceVersion === '1.0.0'
-        && receipt.destination.sceneId === 'module-4-complete' && Boolean(receipt.submissionDigest)))) {
-      throw new Error('Module 4 completion requires return from the current reviewed Practice')
+    if (update.sceneId === 'module-4-complete' && (current.status !== 'valid' || !hasModuleFourCompletion(current.progress))) {
+      throw new Error('Module 4 completion requires a checked published link or a reviewed Practice return')
     }
     const timestamp = this.now().toISOString()
     const savedRepository = current.status === 'valid' ? current.progress.decisions.portfolioGitHubRepository : undefined
@@ -962,6 +967,10 @@ export class ProgressRepository {
       practiceCompletions: current.status === 'valid' ? current.progress.practiceCompletions : [],
       updatedAt: timestamp
     }
+    // Only the main process records this, so a lesson window's save never adds, changes or drops it.
+    const publication = current.status === 'valid' ? current.progress.moduleFourPublication : undefined
+    if (publication) progress.moduleFourPublication = publication
+    else delete progress.moduleFourPublication
 
     await mkdir(this.dataDirectory, { recursive: true })
     if (current.status === 'valid') {
@@ -976,6 +985,43 @@ export class ProgressRepository {
 
     await this.appendActivity('progress_saved', progress)
     return progress
+  }
+
+  /**
+   * Completes Module 4 from the published-link page. The caller has just checked the link from outside;
+   * this saves it, marks the practice and the module complete and opens the completion page.
+   */
+  recordModuleFourPublication(courseRunId: string, url: string, checkedAt: string): Promise<LearnerProgress> {
+    const publication: ModuleFourPublication = { courseRunId, url, checkedAt }
+    if (!isModuleFourPublication(publication)) return Promise.reject(new Error('Invalid Module 4 publication'))
+    return this.runExclusive(async () => {
+      const current = await this.readProgress(this.statePath)
+      if (current.status !== 'valid') throw new Error('Learner progress is required')
+      if (current.progress.courseRunId !== courseRunId) throw new Error('Module 4 publication belongs to another course run')
+      // Already complete: keep the first saved link and leave the learner where they are.
+      if (hasModuleFourCompletion(current.progress)) return current.progress
+      if (current.progress.sceneId !== 'module-4-portfolio-practice' || !hasPortfolioBuildCompletion(current.progress)) {
+        throw new Error('Module 4 publication requires the current Module 4 practice page')
+      }
+      const sceneHistory = current.progress.sceneHistory.at(-1) === current.progress.sceneId
+        ? current.progress.sceneHistory
+        : [...current.progress.sceneHistory, current.progress.sceneId].slice(-200)
+      const progress: LearnerProgress = {
+        ...current.progress,
+        currentLessonId: 'module-4',
+        currentCourseLessonId: courseLessonIdForScene('module-4-complete'),
+        checkpointId: 'm4-complete',
+        sceneId: 'module-4-complete',
+        sceneHistory,
+        completedCheckpointIds: [...new Set([...current.progress.completedCheckpointIds, 'm4-portfolio-release' as const, 'm4-complete' as const])],
+        moduleFourPublication: publication,
+        updatedAt: this.now().toISOString()
+      }
+      await this.writeAtomic(this.backupPath, this.backupTempPath, current.progress)
+      await this.writeAtomic(this.statePath, this.stateTempPath, progress)
+      await this.appendActivity('module_four_publication_recorded', progress)
+      return progress
+    })
   }
 
   recordRecoveredPortfolioGitHubRepository(courseRunId: string, repository: string): Promise<boolean> {

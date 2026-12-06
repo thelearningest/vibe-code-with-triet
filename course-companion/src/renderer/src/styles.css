@@ -2058,7 +2058,8 @@ button:focus-visible {
 .pixel-learning-shell[data-scene-id="module-1-chat-work"],
 .pixel-learning-shell[data-scene-id="module-1-why-codex"],
 .pixel-learning-shell[data-scene-id="module-4-vercel-benefits"],
-.pixel-learning-shell[data-scene-id="module-3-github-practice"] {
+.pixel-learning-shell[data-scene-id="module-3-github-practice"],
+.pixel-learning-shell[data-scene-id="module-4-portfolio-practice"] {
   padding: 100px 5vw 24px;
   display: flex;
   flex-direction: column;

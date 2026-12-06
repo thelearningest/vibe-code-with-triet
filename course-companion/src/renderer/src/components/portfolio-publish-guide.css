@@ -1,0 +1,80 @@
+/* Module 4 practice page. Builds on github-practice-guide.css; black, white and yellow only. */
+.portfolio-publish__teacher {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--obsidian-line-soft);
+  border-radius: var(--obsidian-radius-card);
+  background: rgba(255, 255, 255, .04);
+}
+.portfolio-publish__teacher img {
+  grid-row: 1 / span 3;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  background: rgba(255, 255, 255, .08);
+}
+.portfolio-publish__who { font-size: 13px; font-weight: 700; color: var(--pixel-yellow); }
+.portfolio-publish__says p { margin: 0 0 8px; font-size: 15px; }
+.portfolio-publish__says p:last-child { margin-bottom: 0; }
+.portfolio-publish__teacher-actions { margin-top: 8px; }
+
+.portfolio-publish__checks { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.portfolio-publish__checks li {
+  position: relative;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid var(--obsidian-line-soft);
+  border-radius: var(--obsidian-radius-control);
+  background: rgba(255, 255, 255, .03);
+  font-size: 14px;
+}
+.portfolio-publish__checks li::before {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.portfolio-publish__checks li[data-result="pass"]::before { content: '✓'; background: var(--pixel-yellow); color: #000; }
+.portfolio-publish__checks li[data-result="fail"] { border-color: var(--pixel-yellow); }
+.portfolio-publish__checks li[data-result="fail"]::before { content: '!'; border: 2px solid var(--pixel-yellow); color: var(--pixel-yellow); }
+.portfolio-publish__checks b { display: block; font-weight: 650; }
+.portfolio-publish__checks p { margin: 4px 0 0; color: rgba(255, 255, 255, .82); overflow-wrap: anywhere; }
+
+.portfolio-publish__approval { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: 15px; cursor: pointer; }
+.portfolio-publish__approval input { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--pixel-yellow); }
+.portfolio-publish__approval input:disabled + span { color: var(--pixel-muted); }
+.portfolio-publish__approval input:disabled { cursor: not-allowed; }
+.portfolio-publish__approval input:focus-visible { outline: 3px solid var(--pixel-yellow); outline-offset: 2px; }
+
+.portfolio-publish__video {
+  width: min(92vw, 900px);
+  max-height: 90vh;
+  padding: 16px;
+  border: 1px solid var(--obsidian-line);
+  border-radius: var(--obsidian-radius-card);
+  background: #000;
+  color: var(--pixel-white);
+  font: 16px/1.5 var(--app-font);
+}
+.portfolio-publish__video::backdrop { background: rgba(0, 0, 0, .72); }
+.portfolio-publish__video header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.portfolio-publish__video h2 { margin: 0; font-size: 18px; }
+.portfolio-publish__video video { display: block; width: 100%; max-height: calc(90vh - 110px); border-radius: var(--obsidian-radius-control); background: #000; }
+
+@container (max-width: 520px) {
+  .portfolio-publish__teacher { grid-template-columns: 44px minmax(0, 1fr); }
+  .portfolio-publish__teacher img { width: 44px; height: 44px; }
+  .portfolio-publish__teacher-actions { grid-column: 1 / -1; }
+  .portfolio-publish__teacher-actions .github-practice__button { width: 100%; }
+}

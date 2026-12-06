@@ -14,6 +14,8 @@ import type {
   PortfolioWorkspaceRequest,
   PortfolioCodexProjectRequest,
   PortfolioGitHubCheckResult,
+  PublishedPortfolioCheckResult,
+  ModuleFourPublicationResult,
   ModuleThreeFinishCheckResult,
   ModuleThreeFinishResult,
   PortfolioWorkspaceView,
@@ -117,6 +119,10 @@ const courseCompanionApi: CourseCompanionApi = {
     ipcRenderer.invoke('course:ensure-portfolio-codex-project', request) as Promise<PortfolioWorkspaceView>,
   checkPortfolioGitHubRepository: (link: string) =>
     ipcRenderer.invoke('course:check-portfolio-github-repository', link) as Promise<PortfolioGitHubCheckResult>,
+  checkPublishedPortfolio: (link: string) =>
+    ipcRenderer.invoke('course:check-published-portfolio', link) as Promise<PublishedPortfolioCheckResult>,
+  completeModuleFourPublication: (link: string, approved: boolean) =>
+    ipcRenderer.invoke('course:complete-module-four-publication', link, approved) as Promise<ModuleFourPublicationResult>,
   checkModuleThreeFinish: () =>
     ipcRenderer.invoke('course:check-module-three-finish') as Promise<ModuleThreeFinishCheckResult>,
   recoverModuleThreeGitHubRepository: (link: string) =>

@@ -87,17 +87,27 @@ export function adjacentOutlinePage(pages: readonly SceneId[], sceneId: SceneId,
   return index < 0 ? undefined : pages[index + direction]
 }
 
+/**
+ * Module 4 counts as complete through either path: the published-link page (saved by the main
+ * process) or, for older profiles, a return from the reviewed release Practice.
+ */
+export function hasModuleFourCompletion(progress: Pick<LearnerProgress,
+  'courseRunId' | 'completedCheckpointIds' | 'practiceCompletions' | 'moduleFourPublication'>): boolean {
+  if (!progress.completedCheckpointIds.includes('m4-portfolio-release')) return false
+  if (progress.moduleFourPublication?.courseRunId === progress.courseRunId) return true
+  return progress.practiceCompletions.some((receipt) => receipt.courseRunId === progress.courseRunId
+    && receipt.practiceId === 'm4-portfolio-release' && receipt.practiceVersion === '1.0.0'
+    && receipt.destination.sceneId === 'module-4-complete' && Boolean(receipt.submissionDigest))
+}
+
 // The release success page remains available after the authoritative return.
 // Reading lessons through the outline must not skip Practice or announce an
 // unearned result: in the module the learner is on, only pages up to the
 // furthest page they have reached open. A module the learner has moved past
 // (reviewed from Home Base) opens in full.
 export function reviewableOutlinePages(pages: readonly SceneId[], progress: Pick<LearnerProgress,
-  'courseRunId' | 'completedCheckpointIds' | 'practiceCompletions' | 'sceneId' | 'sceneHistory'>): SceneId[] {
-  const releaseCompleted = progress.completedCheckpointIds.includes('m4-portfolio-release')
-    && progress.practiceCompletions.some((receipt) => receipt.courseRunId === progress.courseRunId
-      && receipt.practiceId === 'm4-portfolio-release' && receipt.practiceVersion === '1.0.0'
-      && receipt.destination.sceneId === 'module-4-complete' && Boolean(receipt.submissionDigest))
+  'courseRunId' | 'completedCheckpointIds' | 'practiceCompletions' | 'moduleFourPublication' | 'sceneId' | 'sceneHistory'>): SceneId[] {
+  const releaseCompleted = hasModuleFourCompletion(progress)
   const furthestReached = pages.includes(progress.sceneId)
     ? Math.max(...[progress.sceneId, ...progress.sceneHistory].map((page) => pages.indexOf(page)))
     : pages.length - 1

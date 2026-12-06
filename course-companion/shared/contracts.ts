@@ -345,6 +345,13 @@ export type PracticeFixtureRequest = {
   scenario: PracticeScenario
 }
 
+/** Saved only by the main process, after it checked the learner's published Module 4 link again. */
+export type ModuleFourPublication = {
+  courseRunId: string
+  url: string
+  checkedAt: string
+}
+
 export type LearnerProgress = {
   schemaVersion: typeof LEARNER_STATE_SCHEMA_VERSION
   courseVersion: typeof COURSE_VERSION
@@ -358,6 +365,8 @@ export type LearnerProgress = {
   decisions: Record<string, string>
   practice: PracticeState
   practiceCompletions: PracticeCompletionReceipt[]
+  // Module 4 completed through the published-link page. Older profiles completed it through a Practice receipt instead.
+  moduleFourPublication?: ModuleFourPublication
   startedAt: string
   updatedAt: string
 }
@@ -1328,6 +1337,25 @@ export type PortfolioGitHubCheckResult =
   | { status: 'not-pushed'; repository: string }
   | { status: 'unavailable' }
 
+/**
+ * Result of checking the link the learner published in Module 4, opened from outside like a visitor would.
+ */
+export type PublishedPortfolioCheckResult =
+  | { status: 'invalid-link' }
+  | {
+    status: 'checked'
+    url: string
+    checkedAt: string
+    passed: boolean
+    publicAccess: { status: 'passed' } | { status: 'failed'; reason: 'needs-login' | 'unreachable' }
+  }
+
+/** Result of submitting the Module 4 practice page: the main process checks the link again before saving anything. */
+export type ModuleFourPublicationResult =
+  | { status: 'completed'; progress: LearnerProgress; check: PublishedPortfolioCheckResult }
+  | { status: 'not-passed'; check: PublishedPortfolioCheckResult }
+  | { status: 'unavailable' }
+
 /** Result of the Module 3 finish check: everything committed, then the latest commit pushed to the saved repository. */
 export type ModuleThreeFinishCheckResult =
   // files: up to five uncommitted paths to show the learner; total: how many there are in all.
@@ -1443,6 +1471,8 @@ export type CourseCompanionApi = {
   confirmPortfolioPlanning: (request: PortfolioWorkspaceRequest) => Promise<PortfolioWorkspaceView>
   ensurePortfolioCodexProject: (request: PortfolioCodexProjectRequest) => Promise<PortfolioWorkspaceView>
   checkPortfolioGitHubRepository: (link: string) => Promise<PortfolioGitHubCheckResult>
+  checkPublishedPortfolio: (link: string) => Promise<PublishedPortfolioCheckResult>
+  completeModuleFourPublication: (link: string, approved: boolean) => Promise<ModuleFourPublicationResult>
   checkModuleThreeFinish: () => Promise<ModuleThreeFinishCheckResult>
   recoverModuleThreeGitHubRepository: (link: string) => Promise<PortfolioGitHubCheckResult>
   finishModuleThreePractice: () => Promise<ModuleThreeFinishResult>
