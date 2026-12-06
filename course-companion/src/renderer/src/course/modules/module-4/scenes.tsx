@@ -29,6 +29,16 @@ const instructionalScenes = {
     panelStatus: 'CẬP NHẬT PORTFOLIO', tone: 'neutral',
     request: "Mở portfolio vừa đưa lên mạng", evidence: [],
     dialogue: "Khi thực hành đưa portfolio lên Vercel, bạn hãy mở đường link mà Vercel cung cấp.\n\n Sau đó, hãy xem nội dung đã hiện đúng ý bạn chưa, ảnh có tải được không, v.v. Thử cả trên máy tính và điện thoại.\n\n Nếu website chưa mở được hoặc còn lỗi, bạn hãy nhờ agent tìm nguyên nhân và sửa nó. Thường là quá trình này khá đơn giản nên cũng sẽ không có lỗi gì nghiêm trọng xảy ra.",
+    choices: [{ label: 'Tiếp tục', next: 'module-4-slow-loading', primary: true }]
+  },
+  'module-4-slow-loading': {
+    lessonId: 'module-4', checkpointId: 'm4-release-validation', step: 1, totalSteps: 5,
+    lessonLabel: 'MODULE 4 · PHÁT HÀNH PORTFOLIO', mission: "Nếu portfolio tải chậm",
+    objective: "Nếu portfolio tải chậm", panelLabel: 'CÙNG THỰC HÀNH',
+    panelStatus: 'CẬP NHẬT PORTFOLIO', tone: 'neutral',
+    request: "Nếu portfolio tải chậm", evidence: [],
+    dialogue: "Nếu bạn thấy portfolio tải quá chậm, một nguyên nhân có thể là do bạn đang sử dụng những file ảnh, video, hoặc thành phần 3D quá nặng. Bạn hãy thử gửi prompt này cho agents:\n\nPortfolio của tôi tải chậm khi mở bằng link Vercel. Hãy tìm nguyên nhân và kiểm tra những ảnh, video, file 3D nặng nhất. Giải thích bằng ngôn ngữ dễ hiểu, rồi đề xuất cách giúp trang tải nhanh hơn mà hình ảnh vẫn rõ. Chờ tôi đồng ý rồi mới sửa. Nếu có video dài, hãy đề xuất tôi tự đăng lên YouTube hoặc Vimeo, rồi đưa video vào portfolio và tắt chế độ tự động phát.\n\nSau đó hãy thử lại một lần nữa và nếu thấy ổn rồi thì push thay đổi lên main.",
+    highlightTerms: ["Portfolio của tôi tải chậm khi mở bằng link Vercel. Hãy tìm nguyên nhân và kiểm tra những ảnh, video, file 3D nặng nhất. Giải thích bằng ngôn ngữ dễ hiểu, rồi đề xuất cách giúp trang tải nhanh hơn mà hình ảnh vẫn rõ. Chờ tôi đồng ý rồi mới sửa. Nếu có video dài, hãy đề xuất tôi tự đăng lên YouTube hoặc Vimeo, rồi đưa video vào portfolio và tắt chế độ tự động phát."],
     choices: [{ label: 'Tiếp tục', next: 'module-4-vercel-preview', primary: true }]
   },
   'module-4-vercel-preview': {

@@ -1,0 +1,34 @@
+/* Module 4 reuses the Module 2 and 3 guide styles and adds a phone preview. */
+.release-guide nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Equal scene heights keep the arrows in place on wide windows. */
+.release-guide :is(.chat, .browser-view, .submit-view) { min-height: 226px; }
+
+.release-guide .release-devices {
+  grid-template-columns: minmax(0, 380px) 108px;
+  justify-content: center;
+  align-items: end;
+  gap: 24px;
+}
+
+.release-guide .release-phone {
+  min-width: 0;
+  padding: 14px 5px 10px;
+  border-radius: 18px;
+  background: #43443b;
+  box-shadow: 0 3px 0 #171814;
+}
+
+.release-guide .release-phone .draft-site {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.release-guide .release-phone .draft-nav span:not(:last-child) { display: none; }
+.release-guide .release-phone .draft-cards { grid-template-columns: 1fr; }
+
+@container (max-width: 650px) {
+  .release-guide nav { grid-template-columns: 1fr; }
+  .release-guide .release-devices { grid-template-columns: minmax(0, 1fr) 84px; gap: 14px; }
+}

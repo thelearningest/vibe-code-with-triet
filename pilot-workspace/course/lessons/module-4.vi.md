@@ -36,6 +36,14 @@ Khi thực hành đưa portfolio lên Vercel, bạn hãy mở đường link mà
 
  Nếu website chưa mở được hoặc còn lỗi, bạn hãy nhờ agent tìm nguyên nhân và sửa nó. Thường là quá trình này khá đơn giản nên cũng sẽ không có lỗi gì nghiêm trọng xảy ra.
 
+### Nếu portfolio tải chậm
+
+Nếu bạn thấy portfolio tải quá chậm, một nguyên nhân có thể là do bạn đang sử dụng những file ảnh, video, hoặc thành phần 3D quá nặng. Bạn hãy thử gửi prompt này cho agents:
+
+> Portfolio của tôi tải chậm khi mở bằng link Vercel. Hãy tìm nguyên nhân và kiểm tra những ảnh, video, file 3D nặng nhất. Giải thích bằng ngôn ngữ dễ hiểu, rồi đề xuất cách giúp trang tải nhanh hơn mà hình ảnh vẫn rõ. Chờ tôi đồng ý rồi mới sửa. Nếu có video dài, hãy đề xuất tôi tự đăng lên YouTube hoặc Vimeo, rồi đưa video vào portfolio và tắt chế độ tự động phát.
+
+Sau đó hãy thử lại một lần nữa và nếu thấy ổn rồi thì push thay đổi lên main.
+
 ## Milestone 3 — Thực hành cập nhật một thay đổi nhỏ
 
 ### Chọn một thay đổi nhỏ

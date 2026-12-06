@@ -73,9 +73,9 @@ const introductions: Record<string, Introduction> = {
     purpose: 'Bạn sẽ có đường link để chia sẻ portfolio và biết cách kiểm tra website trên máy tính và điện thoại.',
     context: 'Tiếp tục task Codex và thư mục portfolio từ Module 3. Bạn tự đăng nhập, cấp quyền và quyết định phát hành.',
     steps: [
-      'Cùng Codex chuẩn bị phiên bản portfolio và đưa website lên Vercel sau khi bạn đồng ý.',
-      'Mở đường link khi chưa đăng nhập, kiểm tra nội dung, ảnh và liên kết trên máy tính và điện thoại.',
-      'Chấp nhận portfolio trên mạng rồi nộp để Triết duyệt. Phần này không có bài kiểm tra cuối.'
+      'Đầu tiên, hãy kiểm tra lại một lần nữa xem phiên bản hiện tại đã ổn áp để đăng lên mạng chưa. Nếu rồi thì bắt đầu đăng tải lên Vercel theo quy trình đã học.',
+      'Sau đó, hãy mở lại đường link của Vercel để kiểm tra portfolio. Để chắc ăn, bạn có thể mở cửa sổ ẩn danh để trình duyệt không chứa cache hay bất kỳ thông tin đăng nhập nào của bạn. Bằng cách này, bạn có thể kiểm tra portfolio một cách công tâm hơn. Nhớ kiểm tra trên cả máy tính và điện thoại nhé.',
+      'Nộp bài để Triết duyệt, và sau đó bạn đã hoàn thành khoá học!'
     ],
     referenceTitle: 'Xem hồ sơ triển khai Codex cần ghi lại',
     referenceNote: 'Bạn xem website và quyết định chấp nhận; Codex ghi kết quả vào một hồ sơ hỗ trợ.',

@@ -1532,6 +1532,18 @@ button:focus-visible {
   font-weight: 800;
 }
 
+.pixel-learning-shell[data-scene-id="module-4-slow-loading"] .pixel-keyword-highlight {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-left: 16px;
+  border-left: 3px solid var(--pixel-yellow);
+  color: inherit;
+  font-style: italic;
+  font-synthesis: style; /* The app loads no italic font, so let the browser slant this prompt. */
+  font-weight: inherit;
+}
+
 .pixel-dialogue.has-practice-brief {
   min-height: 360px;
 }

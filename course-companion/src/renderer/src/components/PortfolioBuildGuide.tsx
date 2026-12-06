@@ -13,7 +13,7 @@ const scenes = [
   ['Push và hoàn thành', 'Codex / GitHub']
 ] as const
 
-function DraftSite({ compact = false }: { compact?: boolean }) {
+export function DraftSite({ compact = false }: { compact?: boolean }) {
   return (
     <div className={'draft-site' + (compact ? ' is-compact' : '')} aria-hidden="true">
       <div className="draft-nav"><b /><span /><span /><span /></div>

@@ -90,7 +90,8 @@ const rendererModules = [
       'm4-release-validation': [
         ['module-4-hosting-intro'],
         ['module-4-vercel-benefits'],
-        ['module-4-after-video']
+        ['module-4-after-video'],
+        ['module-4-slow-loading']
       ],
       'm4-security-publication': [
       ],

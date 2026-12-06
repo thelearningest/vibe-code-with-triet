@@ -51,7 +51,8 @@ async function contentSignature(workspaceRoot: string, path: string): Promise<st
 
 function gitOutput(workspaceRoot: string, args: string[]): Promise<Buffer> {
   return new Promise((resolveOutput, rejectOutput) => {
-    const child = spawn('git', args, {
+    // Reading status must not lock the index while Codex commits in the same repository.
+    const child = spawn('git', ['--no-optional-locks', ...args], {
       cwd: workspaceRoot,
       windowsHide: true,
       shell: false,

@@ -50,7 +50,7 @@ export function PortfolioReleaseSubmission({ workspace, api, disabled, onWorkspa
     <label className="practice-package-approval">
       <input type="checkbox" checked={approved} disabled={busy || disabled || !release.ready}
         onChange={() => setApprovedKey(approved ? null : key)} />
-      Tôi đã mở đường link khi chưa đăng nhập, kiểm tra trên máy tính và điện thoại, và chấp nhận portfolio hiện tại.
+      Tôi đã mở đường link Vercel, kiểm tra trên máy tính và điện thoại, và chấp nhận portfolio hiện tại.
     </label>
     <div className="practice-brief-actions">
       {onRefresh ? <button type="button" disabled={busy || disabled} onClick={() => { setApprovedKey(null); onRefresh() }}>Làm mới bằng chứng</button> : null}

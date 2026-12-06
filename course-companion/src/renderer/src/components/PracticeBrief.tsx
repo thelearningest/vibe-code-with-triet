@@ -1,5 +1,6 @@
 import { PortfolioPlanningGuide } from './PortfolioPlanningGuide'
 import { PortfolioBuildGuide } from './PortfolioBuildGuide'
+import { PortfolioReleaseGuide } from './PortfolioReleaseGuide'
 import { PracticeScreenshotGuide } from './PracticeScreenshotGuide'
 import { useEffect, useState } from 'react'
 import type { PracticeIdentity, PracticeWorkspaceView } from '../../../../shared/contracts'
@@ -192,7 +193,8 @@ export function PracticeBrief({
   const switching = workspace.phase === 'switching'
   const introduction = getPracticeIntroduction(identity.practiceId)
   const buildGuide = identity.practiceId === 'm3-portfolio-build' && !firstBuild && Boolean(introduction)
-  const guidePractice = planningPractice || buildGuide
+  const releaseGuide = identity.practiceId === 'm4-portfolio-release' && Boolean(introduction)
+  const guidePractice = planningPractice || buildGuide || releaseGuide
   const hasRequestedPractice = workspace.activePractice?.practiceId === identity.practiceId
     && workspace.activePractice.practiceVersion === identity.practiceVersion
   // The full build instructions reach Codex automatically; learners copy the short prompt for this moment.
@@ -231,7 +233,7 @@ export function PracticeBrief({
   return (
     <main className={'practice-brief-overlay practice-workflow' + (introduction ? ' has-clear-introduction' : '') + (guidePractice ? ' has-planning-guide' : '') + (setupPractice ? ' has-screenshot-guide' : '')}>
       <header className="practice-brief-header">
-        {guidePractice ? <div className="planning-context"><strong>{planningPractice ? 'Module 2' : 'Module 3'}</strong> / Practice</div> : null}
+        {guidePractice ? <div className="planning-context"><strong>{planningPractice ? 'Module 2' : buildGuide ? 'Module 3' : 'Module 4'}</strong> / Practice</div> : null}
         <button type="button" aria-label="Đóng trang Practice" onClick={onClose}>{guidePractice ? '← Trang trước' : '×'}</button>
         {setupPractice && introduction ? (
           <div className="practice-module-context"><small>Module 1</small><span aria-hidden="true">/</span><h1 id="practiceObjective">{introduction.title}</h1></div>
@@ -250,6 +252,8 @@ export function PracticeBrief({
           <PortfolioPlanningGuide introduction={introduction} controls={controls} />
         ) : buildGuide && introduction ? (
           <PortfolioBuildGuide introduction={introduction} controls={controls} prompt={startPrompt} />
+        ) : releaseGuide && introduction ? (
+          <PortfolioReleaseGuide introduction={introduction} controls={controls} prompt={startPrompt} />
         ) : setupPractice && !hasRequestedPractice ? (
           <>
             <TeacherOrientation />

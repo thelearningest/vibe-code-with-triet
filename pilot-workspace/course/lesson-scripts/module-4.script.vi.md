@@ -18,6 +18,7 @@ Các trang theo thứ tự:
 
 - Vercel giúp bạn làm gì?
 - Mở portfolio vừa đưa lên mạng
+- Nếu portfolio tải chậm
 
 ## Milestone 3 — Thực hành cập nhật một thay đổi nhỏ
 
