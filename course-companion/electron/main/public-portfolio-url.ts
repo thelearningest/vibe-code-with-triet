@@ -56,7 +56,8 @@ function safeUrl(input: string): URL {
   if (input.length > 2048) throw new VerificationFailure('invalid-public-url')
   let url: URL
   try { url = new URL(input) } catch { throw new VerificationFailure('invalid-public-url') }
-  if (url.protocol !== 'https:' || url.username || url.password || url.href.includes('?') || url.hash ||
+  url.hash = ''
+  if (url.protocol !== 'https:' || url.username || url.password || url.href.includes('?') ||
     (url.port && url.port !== '443')) throw new VerificationFailure('invalid-public-url')
   const hostname = url.hostname.replace(/^\[|\]$/g, '').replace(/\.$/, '').toLowerCase()
   if (!hostname || (!isIP(hostname) && (!hostname.includes('.') ||
