@@ -54,7 +54,8 @@
   .model-controls__overview-item h3 { font-size: 17px; }
 }
 @media (max-width: 900px) {
-  .model-controls { position: relative; inset: auto; width: 100%; max-height: none; margin: 36px 0 0; }
+  .model-controls { position: relative; inset: auto; width: 100%; max-height: none; margin: 36px 0 0; flex-shrink: 0; }
+  .model-controls__content { overflow-y: visible; }
 }
 @media (max-width: 640px) {
   .model-controls__content { grid-template-columns: minmax(0, 1fr); }

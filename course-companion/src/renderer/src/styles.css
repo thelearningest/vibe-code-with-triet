@@ -3588,6 +3588,7 @@ button:focus-visible {
     left: auto;
     width: 100%;
     min-height: 0;
+    flex-shrink: 0;
     height: auto;
     max-height: none;
     grid-template-columns: 1fr;
@@ -3603,6 +3604,7 @@ button:focus-visible {
     left: auto;
     width: 100%;
     min-height: 0;
+    flex-shrink: 0;
     height: auto;
     max-height: none;
     grid-template-columns: 1fr;
@@ -3636,6 +3638,7 @@ button:focus-visible {
     left: auto;
     width: 100%;
     min-height: 0;
+    flex-shrink: 0;
     height: auto;
     max-height: none;
     grid-template-columns: 1fr;
