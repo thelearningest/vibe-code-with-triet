@@ -56,6 +56,7 @@ import m3GithubPushedCommitsImage from '../assets/lesson-visuals/m3-github-pushe
 import m3GithubBranchesImage from '../assets/lesson-visuals/m3-github-branches.png'
 import m3GitignoreEnvImage from '../assets/lesson-visuals/m3-gitignore-env.png'
 import m4ProjectsOverviewImage from '../assets/lesson-visuals/module-4/vercel-projects-overview.png'
+import m4SitesMentionImage from '../assets/lesson-visuals/module-4/codex-sites-mention.png'
 import m4PortfolioVideo from '../assets/lesson-visuals/module-4/vercel-portfolio-captioned.mp4'
 import { PracticeBrief } from '../components/PracticeBrief'
 import { PracticeStartPrompt } from '../components/PracticeStartPrompt'
@@ -1207,6 +1208,11 @@ const sceneVisuals: Partial<Record<SceneId, LessonVisual>> = {
     image: m4ProjectsOverviewImage,
     alt: 'Trang quản lý dự án trên Vercel hiển thị portfolio-smu và địa chỉ minhtrietportfolio.dev',
     caption: 'dashboard của Vercel',
+    fit: 'contain'
+  },
+  'module-4-sites-alternative': {
+    image: m4SitesMentionImage,
+    alt: 'Ô nhập của Codex sau khi gõ @site, danh sách gợi ý có Sites – Build and deploy websites',
     fit: 'contain'
   },
   'module-1-codex-examples': {

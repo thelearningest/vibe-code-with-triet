@@ -52,6 +52,16 @@ Sau khi phát hành portfolio trong Practice, bạn sẽ có một website để
 
 Sau này nếu bạn muốn thay đổi bất kỳ chi tiết gì, bạn có thể sửa và kiểm tra trước ở môi trường local. Sau đó, nếu thấy ưng ý rồi thì hãy commit và push lên branch main. Nếu main là branch Vercel đang dùng để phát hành website, Vercel sẽ tự động cập nhật thay đổi của bạn sau khi triển khai thành công.
 
+### Một cách khác: Sites
+
+Ngoài ra, có một cách khác nữa để đăng portfolio của bạn lên mạng cho người khác xem, đó là dùng tính năng Sites của ChatGPT.
+
+Ngay sau khi hoàn thành portfolio, bạn chỉ cần bảo agent là "Đưa portfolio của tôi lên mạng, dùng @site".
+
+Sau khi nó đưa lên mạng rồi thì chuyển quyền riêng tư thành chia sẻ với mọi người là được. Mình thấy lúc mới ra thì Sites cũng hơi chập chờn, lúc được lúc không, không biết bây giờ thì sao.
+
+Cơ mà dùng nó để thử nghiệm thì vẫn tốt, không chỉ với portfolio mà với sản phẩm web nào sau này của bạn cũng thế. Chỉ cần làm xong first draft thôi là bạn đã có thể gửi cho người khác để nhận xét luôn rồi.
+
 ## Thực hành phát hành portfolio
 
 Bây giờ, hãy chuyển sang Codex để đưa portfolio của bạn lên mạng theo hướng dẫn vừa học. Khi bạn có một portfolio mở được bằng đường link để gửi cho người khác xem, bạn đã đạt mục tiêu của Module 4 rồi. Không có bài kiểm tra cuối phần này.

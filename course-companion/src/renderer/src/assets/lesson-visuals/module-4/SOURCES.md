@@ -7,6 +7,14 @@ on 16 September 2026 for `module-4-hosting-intro`. It shows the Vercel Projects
 dashboard with `portfolio-smu` and `minhtrietportfolio.dev`. It is an example
 dashboard, not evidence of a learner deployment.
 
+## User-supplied Sites image
+
+`codex-sites-mention.png` is the unchanged 1780 × 844 screenshot supplied by
+the owner on 6 December 2026 for `module-4-sites-alternative`. It shows the
+Codex composer after typing `@site`, with `Sites – Build and deploy websites`
+at the top of the suggestion list. It is an example from the owner's own
+workspace, not evidence of a learner deployment.
+
 ## Owner-approved deployment video
 
 `vercel-portfolio-captioned.mp4` was recorded with OBS on 17 September 2026

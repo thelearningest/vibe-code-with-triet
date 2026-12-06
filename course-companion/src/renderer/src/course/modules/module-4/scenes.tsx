@@ -48,6 +48,16 @@ const instructionalScenes = {
     panelStatus: 'CẬP NHẬT PORTFOLIO', tone: 'neutral',
     request: "Chọn một thay đổi nhỏ", evidence: [],
     dialogue: "Sau khi phát hành portfolio trong Practice, bạn sẽ có một website để gửi cho người khác xem. Nếu bạn muốn dùng tên miền riêng thay cho địa chỉ có đuôi .vercel.app thì bạn có thể mua ngay trong Vercel.\n\nSau này nếu bạn muốn thay đổi bất kỳ chi tiết gì, bạn có thể sửa và kiểm tra trước ở môi trường local. Sau đó, nếu thấy ưng ý rồi thì hãy commit và push lên branch main. Nếu main là branch Vercel đang dùng để phát hành website, Vercel sẽ tự động cập nhật thay đổi của bạn sau khi triển khai thành công.",
+    choices: [{ label: 'Tiếp tục', next: 'module-4-sites-alternative', primary: true }]
+  },
+  'module-4-sites-alternative': {
+    lessonId: 'module-4', checkpointId: 'm4-preview-deployment', step: 3, totalSteps: 5,
+    lessonLabel: 'MODULE 4 · PHÁT HÀNH PORTFOLIO', mission: 'Một cách khác: Sites',
+    objective: 'Một cách khác: Sites', panelLabel: 'CÙNG THỰC HÀNH',
+    panelStatus: 'ChatGPT sites', tone: 'neutral',
+    request: 'Một cách khác: Sites', evidence: [],
+    dialogue: "Ngoài ra, có một cách khác nữa để đăng portfolio của bạn lên mạng cho người khác xem, đó là dùng tính năng Sites của ChatGPT.\n\nNgay sau khi hoàn thành portfolio, bạn chỉ cần bảo agent là \"Đưa portfolio của tôi lên mạng, dùng @site\".\n\nSau khi nó đưa lên mạng rồi thì chuyển quyền riêng tư thành chia sẻ với mọi người là được. Mình thấy lúc mới ra thì Sites cũng hơi chập chờn, lúc được lúc không, không biết bây giờ thì sao.\n\nCơ mà dùng nó để thử nghiệm thì vẫn tốt, không chỉ với portfolio mà với sản phẩm web nào sau này của bạn cũng thế. Chỉ cần làm xong first draft thôi là bạn đã có thể gửi cho người khác để nhận xét luôn rồi.",
+    highlightTerms: ['Đưa portfolio của tôi lên mạng, dùng @site'],
     choices: [{ label: 'Tiếp tục', next: 'module-4-portfolio-practice', primary: true }]
   },
   'module-4-portfolio-practice': {

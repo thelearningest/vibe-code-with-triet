@@ -96,7 +96,8 @@ const rendererModules = [
       'm4-security-publication': [
       ],
       'm4-preview-deployment': [
-        ['module-4-vercel-preview']
+        ['module-4-vercel-preview'],
+        ['module-4-sites-alternative']
       ],
       'm4-production-decision': [
       ],
