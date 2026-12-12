@@ -22,7 +22,7 @@ import { ModuleOneOpening } from '../components/ModuleOneOpening'
 import { ExternalLink } from '../components/ExternalLink'
 import chatWorkCopy from '../../../../../pilot-workspace/course/codex-setup/chat-work.vi.md?raw'
 import whyCodexCopy from '../../../../../pilot-workspace/course/codex-setup/why-codex.vi.md?raw'
-import roomImage from '../../../../../prototypes/mvp-3-course-experience-companion/assets/home-base.png'
+import roomImage from '../assets/home-base.png'
 import courseStructure from '../../../../../pilot-workspace/course/course-structure.json'
 import setupPracticeDefinitionSource from '../../../../../pilot-workspace/course/practices/m1-codex-safe-setup.json'
 import setupQuiz from '../../../../../pilot-workspace/course/quizzes/module-1.quiz.json'
@@ -43,7 +43,7 @@ import m2PrdReviewImage from '../assets/lesson-visuals/m2-prd-review.webp'
 import m2ImplementationPlanImage from '../assets/lesson-visuals/m2-implementation-plan.webp'
 import m2AssessmentImage from '../assets/lesson-visuals/m2-assessment.webp'
 import m2PafoliosImage from '../assets/lesson-visuals/m2-pafolios.webp'
-import prototypeThumbnail from '../../../../../plan/module-3-prototype/preview.png'
+import prototypeThumbnail from '../assets/lesson-visuals/m3-prototype-preview.png'
 import '../components/course-prototype.css'
 import m2AwwwardsImage from '../assets/lesson-visuals/m2-awwwards.webp'
 import m3VisibleScreenErrorImage from '../assets/lesson-visuals/m3-visible-screen-error-example.png'
@@ -2201,8 +2201,7 @@ function EntryScreen({
   onReset: () => void
   onCancelReset: () => void
 }) {
-  const scene = progress ? scenes[progress.sceneId] : null
-  const learningPosition = progress ? learningPositionByScene[visibleLessonScene(progress.sceneId)] : null
+  const resumeModule = progress ? courseStructure.modules.find((module) => module.id === progress.currentLessonId) : null
   const isWelcome = mode === 'welcome'
   const isConfirm = mode === 'reset-confirm' || mode === 'reset-required'
   const title = isWelcome
@@ -2216,7 +2215,9 @@ function EntryScreen({
       ? 'Tiến trình hiện tại và bản khôi phục đều không đọc được. Bạn có thể xóa dữ liệu hỏng để bắt đầu an toàn.'
       : isConfirm
         ? 'Toàn bộ tiến trình và lựa chọn cục bộ của hành trình này sẽ bị xóa.'
-        : `${learningPosition?.lessonTitle ?? scene?.lessonLabel ?? 'BÀI HỌC'} · ${scene?.objective ?? progress?.checkpointId}`
+        : progress?.currentLessonId === 'intro'
+          ? 'Phần giới thiệu'
+          : `Module ${progress?.currentLessonId.slice(-1)} · ${resumeModule?.titleVi ?? ''}`
 
   return (
     <main className={`pixel-learning-shell pixel-entry-shell${isWelcome ? ' is-welcome' : ''}`}>
@@ -2227,15 +2228,6 @@ function EntryScreen({
         {!isWelcome ? <small>{recovered ? 'ĐÃ KHÔI PHỤC BẢN LƯU GẦN NHẤT' : 'CHECKPOINT ĐÃ LƯU'}</small> : null}
         <h1>{title}</h1>
         <p>{description}</p>
-        {progress && !isConfirm ? (
-          <div className="pixel-entry-checkpoint">
-            <span>{progress.currentLessonId === 'intro'
-              ? 'PHẦN GIỚI THIỆU'
-              : `MODULE ${progress.currentLessonId.slice(-1)} · BÀI ${learningPosition?.lessonIndex}/${learningPosition?.totalLessons}`}</span>
-            <strong>{learningPosition?.lessonTitle ?? scene?.mission}</strong>
-            <em>Cập nhật {new Date(progress.updatedAt).toLocaleString('vi-VN')}</em>
-          </div>
-        ) : null}
         <div className="pixel-entry-actions">
           {mode === 'reset-confirm' ? (
             <button type="button" className="pixel-entry-secondary" disabled={busy} onClick={onCancelReset}>
@@ -2247,7 +2239,7 @@ function EntryScreen({
             </button>
           ) : null}
           <button type="button" className="pixel-entry-primary" disabled={busy} onClick={onPrimary}>
-            {busy ? 'Đang lưu…' : isWelcome ? 'Cùng bắt đầu nhé' : isConfirm ? 'Xóa và bắt đầu lại' : 'Mở Course Companion'}
+            {busy ? 'Đang lưu…' : isWelcome ? 'Cùng bắt đầu nhé' : isConfirm ? 'Xóa và bắt đầu lại' : 'Tiếp tục'}
           </button>
         </div>
       </section>
