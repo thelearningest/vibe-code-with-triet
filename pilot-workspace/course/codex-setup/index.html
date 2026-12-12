@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hướng dẫn trực quan cho Module 1: Bắt đầu làm việc với Codex." />
+    <title>Bắt đầu làm việc với Codex</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#lesson">Bỏ qua điều hướng</a>
+
+    <main class="shell" id="lesson">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Vibecoding 101 · Module 1</p>
+          <h1>Bắt đầu làm việc với Codex</h1>
+        </div>
+        <div class="progress-wrap" aria-label="Tiến độ phần minh họa">
+          <span id="progressText">1 / 5</span>
+          <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        </div>
+      </header>
+
+      <nav class="steps" aria-label="Các phần">
+        <button class="step is-active" type="button" data-step="0"><span>01</span> Codex</button>
+        <button class="step" type="button" data-step="1"><span>02</span> Model</button>
+        <button class="step" type="button" data-step="2"><span>03</span> Reasoning</button>
+        <button class="step" type="button" data-step="3"><span>04</span> Cấu hình</button>
+        <button class="step" type="button" data-step="4"><span>05</span> Practice</button>
+      </nav>
+
+      <section class="stage" aria-live="polite">
+        <article class="panel is-active" data-panel="0">
+          <div class="copy">
+            <p class="kicker">Coding agent của OpenAI</p>
+            <h2>Codex giúp bạn thực hiện công việc liên quan đến code</h2>
+            <p>Codex có thể giúp tạo ứng dụng, xây trang web, chỉnh sửa dự án và tự động hóa những việc lặp lại. Bạn chưa cần biết lập trình để bắt đầu.</p>
+            <div class="definition">
+              <span>Điểm cần nhớ</span>
+              <p>Codex không chỉ trả lời. Khi được bạn cho phép, Codex có thể đọc tệp, dùng công cụ, chạy lệnh và kiểm tra kết quả.</p>
+            </div>
+          </div>
+          <figure class="media-frame">
+            <img src="../onboarding/images/codex-app-interface.webp" alt="Giao diện Codex với vùng trao đổi và khu vực theo dõi công việc" />
+            <figcaption>Bạn giao mục tiêu; Codex làm việc trong dự án; bạn duyệt kết quả.</figcaption>
+          </figure>
+        </article>
+
+        <article class="panel is-wide" data-panel="1" hidden>
+          <div class="copy full-copy">
+            <p class="kicker">Chọn theo loại công việc</p>
+            <h2>Ba dòng GPT-5.6 phục vụ ba nhu cầu khác nhau</h2>
+          </div>
+          <div class="model-grid">
+            <article><p class="model-name">Sol</p><h3>Năng lực cao nhất</h3><p>Kiến trúc ứng dụng, nghiên cứu sâu hoặc yêu cầu còn mơ hồ.</p></article>
+            <article><p class="model-name">Terra</p><h3>Tiết kiệm hơn Sol</h3><p>Vẫn đáp ứng tốt việc hằng ngày, như trả lời tin nhắn khách hàng theo hướng dẫn.</p></article>
+            <article><p class="model-name">Luna</p><h3>Ít dùng trực tiếp</h3><p>Theo hiểu biết của Triết, Luna có thể làm sub-agent cho việc ít phức tạp, như khảo sát codebase trước.</p></article>
+          </div>
+          <p class="source-note">Tên model không phải cấp độ người học phải vượt qua. Hãy chọn theo độ khó, độ rõ và chi phí của công việc.</p>
+        </article>
+
+        <article class="panel" data-panel="2" hidden>
+          <div class="copy">
+            <p class="kicker">Reasoning effort</p>
+            <h2>Điều chỉnh lượng công sức dành cho suy luận</h2>
+            <p>Light dành cho việc nhỏ. Medium cân bằng tốc độ và độ sâu. High phù hợp với việc nhiều bước. Extra High và Ultra dành cho nhiệm vụ rất khó.</p>
+            <p class="note">Trong những lần mình thử nghiệm, Extra High không tạo khác biệt đủ lớn cho đa số công việc hằng ngày. Fast thường chỉ nhanh hơn Standard khoảng 0,5 giây. Vì vậy, mình chọn High và Standard.</p>
+          </div>
+          <figure class="media-frame">
+            <img src="./images/reasoning-levels.png" alt="Menu Effort của Codex với High được chọn và các mức Extra High, Ultra ở phía dưới" />
+            <figcaption>Bạn có thể chọn Medium hoặc High cho bài này. Bạn chưa cần Extra High hoặc Ultra.</figcaption>
+          </figure>
+        </article>
+
+        <article class="panel" data-panel="3" hidden>
+          <div class="copy">
+            <p class="kicker">Cấu hình ContentPilot</p>
+            <h2>Chốt một thiết lập cụ thể cho dự án này</h2>
+            <div class="permission-grid setup-grid">
+              <span>Model · Tự chọn</span><span>Effort · Medium hoặc High</span><span>Approval · Approve for me</span>
+            </div>
+            <p class="note">Đây là cấu hình mình đề xuất cho ContentPilot, không phải thiết lập mặc định của mọi tài khoản Codex.</p>
+          </div>
+          <figure class="media-frame">
+            <img src="./images/model-settings.png" alt="Menu Codex hiển thị model 5.6 Sol, Effort High và Speed Standard" />
+            <figcaption>Ba giá trị Course Companion sẽ đọc từ metadata hiệu lực của task.</figcaption>
+          </figure>
+        </article>
+
+        <article class="panel" data-panel="4" hidden>
+          <div class="copy">
+            <p class="kicker">Practice cuối Module 1</p>
+            <h2>Nộp cấu hình để mình duyệt</h2>
+            <p>Trong task Codex do Course Companion mở, đính kèm một ảnh Model, Effort và một ảnh Approval.</p>
+            <div class="skill-call"><code>Verification</code><span>Codex phải báo cáo đủ hai mục và cảnh báo nếu có điểm chưa khớp. Model do bạn tự chọn.</span></div>
+          </div>
+          <div class="finish-card">
+            <span class="finish-mark" aria-hidden="true">✓</span>
+            <p class="kicker">Quay lại Course Companion</p>
+            <h3>Chọn “Yêu cầu Triết duyệt tiến độ”</h3>
+            <p>Mình chỉ xác nhận đạt khi bằng chứng đến từ đúng task và còn mới.</p>
+            <button class="copy-line" id="copyLine" type="button">
+              <span>Hãy kiểm tra cấu hình trong hai ảnh. Chỉ quan sát, không thay đổi cài đặt. Báo cáo dưới tiêu đề Verification.</span>
+              <small id="copyStatus">Sao chép</small>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <footer class="actions">
+        <button class="secondary" id="backButton" type="button" disabled>Quay lại</button>
+        <p id="stepHint">Hiểu Codex trước khi đi vào thiết lập.</p>
+        <button class="primary" id="nextButton" type="button">Tiếp tục</button>
+      </footer>
+
+      <details class="sources">
+        <summary>Nguồn tham khảo</summary>
+        <ul>
+          <li><a href="https://learn.chatgpt.com/docs/app">OpenAI Docs — Codex app</a></li>
+          <li><a href="https://learn.chatgpt.com/docs/sandboxing">OpenAI Docs — Sandboxing and approvals</a></li>
+          <li><a href="https://learn.chatgpt.com/docs/models">OpenAI Docs — Models</a></li>
+          <li><a href="https://www.freecodecamp.org/news/the-codex-handbook-a-practical-guide-to-openai-s-coding-platform/">FreeCodeCamp — The Codex Handbook</a></li>
+        </ul>
+        <p>Ảnh menu do tác giả khóa học cung cấp. Chi tiết được ghi tại <code>course/codex-setup/images/SOURCES.md</code>.</p>
+      </details>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

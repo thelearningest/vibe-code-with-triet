@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "3.0.0",
+  "moduleId": "module-2",
+  "title": "Kiểm tra Module 2 — Lập kế hoạch portfolio",
+  "delivery": {
+    "mode": "one-question-at-a-time",
+    "doNotStackQuestions": true,
+    "feedbackTiming": "after-answer",
+    "feedbackPolicy": "Chỉ hiện lời giải, tiêu chí và nguồn sau khi Learner đã gửi câu trả lời cho câu hiện tại.",
+    "sourcePolicy": "Mỗi đáp án phải truy ngược đến nguồn trong hồ sơ nghiên cứu đã nhập hoặc một quyết định chương trình được ghi rõ.",
+    "learnerOwnedAnswerPolicy": "Learner phải dùng quyết định và artifact của chính mình. Ví dụ Mai trong bài học không được tính là bằng chứng đạt.",
+    "practiceBoundary": "Practice receipt và mastery receipt là hai điều kiện độc lập; không điều kiện nào thay thế điều kiện còn lại."
+  },
+  "masteryPolicy": {
+    "strategy": "pilot-configured",
+    "configurationKey": "course.module-2.mastery.minimum",
+    "publishThreshold": false,
+    "fallback": "manual-review-required",
+    "requiresCurrentArtifactDigests": true,
+    "requiresPracticeReceipt": true,
+    "manualReviewTypes": [
+      "short-answer",
+      "artifact-answer"
+    ]
+  },
+  "groups": [
+    {
+      "id": "final-assessment",
+      "title": "Mastery Module 2",
+      "placement": "after-passed-m2-portfolio-planning",
+      "mode": "mastery",
+      "questions": [
+        {
+          "id": "mastery-1",
+          "sceneId": "module-2-mastery-scenario-viewer",
+          "type": "multiple-choice",
+          "prompt": "Bạn đang cân nhắc hai việc: 1) sửa một lỗi chính tả; 2) xây một portfolio mới ngay từ đầu. Với mỗi đầu việc, cách làm nào là hợp lý nhất?",
+          "choices": [
+            "Lập một kế hoạch chi tiết cho cả hai việc trước khi thay đổi bất cứ điều gì.",
+            "Giao cả hai việc cho coding agent làm ngay vì đều liên quan đến ứng dụng.",
+            "Sửa trực tiếp lỗi chính tả vì yêu cầu đã rõ; lập kế hoạch cho portfolio trước khi bắt đầu xây.",
+            "Bắt đầu thiết kế portfolio trước, rồi bổ sung mục tiêu và phạm vi sau."
+          ],
+          "answerIndex": 2,
+          "explanation": "Mức độ lập kế hoạch nên phù hợp với công việc. Một thay đổi nhỏ, kết quả đã rõ và dễ sửa lại có thể làm trực tiếp. Ngược lại, một sản phẩm mới còn nhiều quyết định phụ thuộc nhau cần được làm rõ trước khi bắt đầu xây.",
+          "source": {
+            "kind": "authoritative-source",
+            "label": "Microsoft Engineering Playbook — Task Design Review",
+            "url": "https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/templates/template-task-design-review/",
+            "basis": "Việc có nhiều mục tiêu, ranh giới và quyết định phụ thuộc nhau cần được làm rõ trước khi mô tả phương án triển khai."
+          }
+        },
+        {
+          "id": "mastery-4",
+          "sceneId": "module-2-mastery-scenario-prd",
+          "type": "multiple-choice",
+          "prompt": "Trong lúc soạn PRD cho portfolio, coding agent đề nghị chọn công nghệ để xây web, đặt tên tệp và cài thư viện. Tuy nhiên, hai bên vẫn chưa thống nhất portfolio dành cho ai và người xem cần nhận được điều gì. Bạn nên yêu cầu agent làm gì trước?",
+          "choices": [
+            "Chọn công nghệ trước để coding agent có thể dựa vào đó quyết định phần còn lại.",
+            "Tạo ngay phiên bản đầu, rồi dùng kết quả đó để đoán người xem phù hợp.",
+            "Viết danh sách tệp và thư viện trước, còn mục tiêu của portfolio sẽ bổ sung sau.",
+            "Làm rõ người xem, vấn đề, kết quả cần đạt và phạm vi triển khai đầu tiên; để lựa chọn kỹ thuật sang Implementation plan."
+          ],
+          "answerIndex": 3,
+          "explanation": "Trước khi bắt đầu làm, hãy thống nhất sản phẩm dành cho ai, giải quyết vấn đề gì và cần đạt kết quả nào. Sau đó mới chọn các chi tiết kỹ thuật như dùng công nghệ nào, thư viện nào và sắp xếp tệp ra sao.",
+          "source": {
+            "kind": "authoritative-source",
+            "label": "Microsoft Engineering Playbook — Task Design Review",
+            "url": "https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/templates/template-task-design-review/",
+            "basis": "Tài liệu thiết kế cần làm rõ mục tiêu, phạm vi và kết quả trước khi đi vào công nghệ hoặc phương án triển khai cụ thể."
+          }
+        },
+        {
+          "id": "mastery-5",
+          "sceneId": "module-2-mastery-scenario-validation",
+          "type": "multiple-choice",
+          "prompt": "Bản nháp PRD viết “portfolio phải chuyên nghiệp và dễ dùng”, đồng thời thêm một trang blog mà bạn chưa yêu cầu. Trước khi duyệt, bạn nên làm gì?",
+          "choices": [
+            "Duyệt bản nháp vì coding agent đã viết đủ các phần của PRD.",
+            "Yêu cầu coding agent làm rõ các thuật ngữ mơ hồ, nội dung nào nó đang tự mở rộng và kết quả nào nó chưa kiểm tra được, rồi sửa lại trước khi bạn duyệt.",
+            "Giữ nguyên trang blog để phòng trường hợp sau này bạn cần dùng.",
+            "Bỏ toàn bộ PRD và yêu cầu coding agent bắt đầu viết ứng dụng từ đầu."
+          ],
+          "answerIndex": 1,
+          "explanation": "Nội dung PRD cần cụ thể, nêu rõ ra sản phẩm cần đạt được điều gì. Chỉ phê duyệt khi nội dung dễ hiểu, đầy đủ, và không thêm phần ngoài phạm vi đã thống nhất.",
+          "source": {
+            "kind": "authoritative-source",
+            "label": "Microsoft Engineering Playbook — Task Design Review",
+            "url": "https://microsoft.github.io/code-with-engineering-playbook/design/design-reviews/recipes/templates/template-task-design-review/",
+            "basis": "Rà soát thiết kế cần phân biệt mục tiêu, nội dung trong và ngoài phạm vi, đồng thời làm rõ kết quả có thể đánh giá trước khi triển khai."
+          }
+        },
+        {
+          "id": "mastery-6",
+          "sceneId": "module-2-mastery-scenario-first-task",
+          "type": "multiple-choice",
+          "prompt": "Bạn mới mô tả ý tưởng ban đầu chưa đào sâu thêm, nhưng coding agent đã tự chọn người xem, mục tiêu và phạm vi rồi gửi một PRD hoàn chỉnh. Bạn nên phản hồi lại coding agent như thế nào cho hợp lý?",
+          "choices": [
+            "Duyệt PRD vì coding agent đã tiết kiệm cho bạn bước trả lời câu hỏi.",
+            "Yêu cầu agent bổ sung thêm nội dung nhưng giữ nguyên người xem và phạm vi đã tự chọn.",
+            "Yêu cầu agent dừng lại, hỏi bạn những ý bạn chưa chốt, soạn lại bản nháp và chờ bạn quyết định trước khi duyệt.",
+            "Bỏ qua PRD và yêu cầu agent bắt đầu viết ứng dụng để bạn xem kết quả trước."
+          ],
+          "answerIndex": 2,
+          "explanation": "Coding agent có thể đặt câu hỏi, soạn bản nháp và tìm điểm chưa rõ. Tuy nhiên, người học vẫn quyết định mục tiêu, người xem, phạm vi và thời điểm duyệt PRD; agent không được tự chọn những điều đó thay bạn.",
+          "source": {
+            "kind": "curriculum-judgment",
+            "label": "Quyết định chương trình D-008 — Module 2",
+            "url": "docs/planning/portfolio-course-v1/DECISION_LOG.md#d-008-define-the-capability-milestones-within-modules-2-4",
+            "basis": "Quy trình Module 2 cho phép coding agent hỗ trợ hỏi và soạn thảo, nhưng người học giữ quyền quyết định và duyệt các lựa chọn quan trọng."
+          }
+        }
+      ]
+    }
+  ]
+}

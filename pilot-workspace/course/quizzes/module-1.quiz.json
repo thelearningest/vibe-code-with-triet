@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.1.0",
+  "moduleId": "module-1",
+  "title": "Bài ôn tập cuối Module 1 — Làm việc với Codex",
+  "passingScore": 3,
+  "delivery": {
+    "mode": "one-question-at-a-time",
+    "doNotStackQuestions": true,
+    "feedbackTiming": "Chỉ hiện phản hồi, lời giải và nguồn sau khi Learner đã trả lời câu hiện tại.",
+    "sourcePolicy": "Mỗi lời giải phải dùng nguồn được ghi trong câu hỏi.",
+    "shortAnswerPolicy": "Learner phải giải thích bằng lời riêng; không chấp nhận chỉ sao chép câu trong bài học.",
+    "retryPolicy": "Learner cần đạt ít nhất 3/4 câu. Nếu chưa đạt, cho làm lại bài ôn tập trước khi hoàn thành Module 1."
+  },
+  "questions": [
+    {
+      "id": "m1-q1",
+      "type": "multiple-choice",
+      "bloomLevel": 2,
+      "bloomLabel": "Hiểu",
+      "prompt": "Một người dùng yêu cầu Codex sửa lỗi trong dự án. Dấu hiệu nào cho thấy Codex đang hoạt động như một coding agent thay vì chatbot thông thường?",
+      "choices": [
+        "Codex giải thích lỗi có thể nằm ở đâu nhưng không làm việc với dự án.",
+        "Codex trả lời thật dài và dùng nhiều thuật ngữ kỹ thuật.",
+        "Codex đọc các tệp liên quan, sửa trong phạm vi được giao, chạy kiểm tra rồi báo cáo kết quả.",
+        "Codex luôn được toàn quyền truy cập máy tính trước khi bắt đầu."
+      ],
+      "answerIndex": 2,
+      "explanation": "Coding agent có thể hành động trong dự án bằng công cụ và kiểm tra kết quả. Một câu trả lời dài hoặc có thuật ngữ chưa chứng minh khả năng đó.",
+      "source": {
+        "label": "OpenAI Docs — Codex app",
+        "url": "https://learn.chatgpt.com/docs/app",
+        "basis": "Tài liệu giới thiệu Codex như coding agent của OpenAI có thể thực hiện công việc trong dự án."
+      }
+    },
+    {
+      "id": "m1-q2-approval",
+      "type": "multiple-choice",
+      "bloomLevel": 3,
+      "bloomLabel": "Vận dụng",
+      "prompt": "Bạn đang thiết lập Codex để làm portfolio. Bạn muốn Codex tự xử lý các thao tác thông thường nhưng vẫn giữ giới hạn truy cập tệp và Internet. Bạn nên chọn thiết lập nào trong mục approval?",
+      "choices": [
+        "Chọn Ask for approval để Codex tự duyệt các thao tác thông thường.",
+        "Chọn Approve for me và để Full access ở trạng thái tắt.",
+        "Bật Full access để Codex chỉ truy cập được thư mục portfolio.",
+        "Bật Full access rồi nhắn Codex chỉ làm việc trong thư mục portfolio."
+      ],
+      "answerIndex": 1,
+      "explanation": "Approve for me giúp Codex tự xử lý các thao tác thông thường. Khi bạn để Full access ở trạng thái tắt, Codex vẫn phải tuân theo giới hạn truy cập tệp và Internet.",
+      "source": {
+        "label": "OpenAI Docs — Sandboxing and approvals",
+        "url": "https://learn.chatgpt.com/docs/sandboxing",
+        "basis": "Tài liệu phân biệt cách duyệt thao tác với giới hạn truy cập tệp và Internet. Bài học áp dụng hai thiết lập này cho dự án portfolio."
+      }
+    },
+    {
+      "id": "m1-q5-agents",
+      "type": "multiple-choice",
+      "bloomLevel": 3,
+      "bloomLabel": "Vận dụng",
+      "prompt": "Bạn muốn Codex luôn chạy kiểm tra sau khi sửa tệp JavaScript trong riêng dự án portfolio này, kể cả khi bắt đầu một task mới. Bạn nên lưu quy tắc đó ở đâu?",
+      "choices": [
+        "Trong một tin nhắn của task hiện tại rồi đóng task.",
+        "Trong phần chọn model để mọi model tự ghi nhớ quy tắc.",
+        "Trong chế độ Full access để Codex tự quyết định cách kiểm tra.",
+        "Trong tệp AGENTS.md của dự án portfolio."
+      ],
+      "answerIndex": 3,
+      "explanation": "AGENTS.md của dự án là nơi phù hợp cho quy tắc cần được Codex đọc lại khi làm việc trong dự án đó. Một tin nhắn chỉ thuộc task hiện tại, còn model và Full access không lưu quy tắc dự án.",
+      "source": {
+        "label": "OpenAI Docs — AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "basis": "Tài liệu giải thích Codex đọc AGENTS.md trước khi làm việc và dùng tệp ở cấp dự án để giữ các quy ước riêng của repository."
+      }
+    },
+    {
+      "id": "m1-q6-skills",
+      "type": "multiple-choice",
+      "bloomLevel": 3,
+      "bloomLabel": "Vận dụng",
+      "prompt": "Bạn có một quy trình chuyên biệt để viết nội dung portfolio. Quy trình gồm hướng dẫn, tài liệu tham khảo và một số bước để kiểm tra sau khi đã hoàn thành. Bạn sẽ dùng lại quy trình đó để viết nội dung portfolio cho tất cả các lần sau. Cách đóng gói nào phù hợp nhất?",
+      "choices": [
+        "Tạo một Skill với tệp SKILL.md.",
+        "Đưa toàn bộ quy trình vào AGENTS.md để Codex luôn tải mọi chi tiết.",
+        "Dán lại toàn bộ quy trình vào từng task và không lưu thành tài nguyên dùng lại.",
+        "Bật Fast để Codex tự tạo lại cùng một quy trình cho mỗi task."
+      ],
+      "answerIndex": 0,
+      "explanation": "Skill phù hợp với một quy trình chuyên biệt cần tái sử dụng. SKILL.md chứa hướng dẫn chính, còn tài liệu tham khảo hoặc script có thể được thêm vào thư mục Skill khi thật sự cần.",
+      "source": {
+        "label": "OpenAI Docs — Build skills",
+        "url": "https://learn.chatgpt.com/docs/build-skills",
+        "basis": "Tài liệu mô tả Skill là định dạng cho quy trình có thể tái sử dụng, gồm SKILL.md cùng tài liệu tham khảo hoặc script tùy chọn."
+      }
+    }
+  ]
+}

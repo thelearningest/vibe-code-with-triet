@@ -1,0 +1,7 @@
+interface:
+  display_name: "Course Teacher"
+  short_description: "Teach agentic coding through guided practice"
+  default_prompt: "Use $course-teacher to continue my current agentic coding lesson."
+
+policy:
+  allow_implicit_invocation: false

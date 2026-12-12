@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "practiceId": "m3-portfolio-build",
+  "title": "Hoàn thành portfolio",
+  "version": "3.0.0",
+  "checkpointId": "m3-portfolio-build",
+  "objective": "Hoàn thiện portfolio theo PRD trong cùng task Codex, rồi commit và push phiên bản mới nhất lên GitHub.",
+  "expectedOutcome": "Mọi thay đổi trong thư mục portfolio đã được commit, và commit mới nhất đã có trên repo GitHub của bạn.",
+  "workspaceKind": "learner-portfolio",
+  "taskPolicy": "safe-workspace-write",
+  "evidenceProfile": "portfolio-build",
+  "stages": [
+    {
+      "id": "all-committed",
+      "order": 1,
+      "dependsOn": [],
+      "requiredArtifactPaths": [
+        "application/source"
+      ]
+    },
+    {
+      "id": "pushed-to-github",
+      "order": 2,
+      "dependsOn": [],
+      "requiredArtifactPaths": [
+        "application/source"
+      ]
+    }
+  ],
+  "checklist": [
+    {
+      "id": "all-committed",
+      "title": "Mọi thay đổi đã được commit",
+      "dependsOn": []
+    },
+    {
+      "id": "pushed-to-github",
+      "title": "Commit mới nhất đã có trên GitHub",
+      "dependsOn": []
+    }
+  ],
+  "criteria": [
+    {
+      "id": "all-committed-current",
+      "description": "Mọi thay đổi đã được commit",
+      "required": true,
+      "checklistStepId": "all-committed",
+      "acceptedEvidence": [
+        "artifact",
+        "learner-approval"
+      ],
+      "assertion": "Course Companion checks Git status on the learner's computer. Git-ignored files and untracked local course files do not block completion. Local course files are the portfolio AGENTS.md, the six standard planning artifacts and reference screenshots recorded in the Module 2 handoff. Staged or tracked changes still block completion.",
+      "freshness": "fresh"
+    },
+    {
+      "id": "pushed-to-github-current",
+      "description": "Commit mới nhất đã có trên GitHub",
+      "required": true,
+      "checklistStepId": "pushed-to-github",
+      "acceptedEvidence": [
+        "artifact",
+        "learner-approval"
+      ],
+      "assertion": "Checked by Course Companion on the learner's computer, not by AI review: the current commit is contained in a remote-tracking branch of the GitHub repository saved by the Module 3 GitHub practice.",
+      "freshness": "fresh"
+    }
+  ],
+  "completionDestination": {
+    "lessonId": "module-3",
+    "checkpointId": "m3-mastery",
+    "sceneId": "module-3-portfolio-mastery",
+    "label": "Làm phần kiểm tra mức độ làm chủ Module 3"
+  }
+}

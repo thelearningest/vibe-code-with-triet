@@ -1,0 +1,20 @@
+.course/*
+!.course/learner-state.example.json
+# Learner-authored outputs stay local; the shipped templates remain tracked.
+artifacts/quest-card.md
+artifacts/codex-setup-checklist.md
+artifacts/module-1-evidence.md
+artifacts/PRD.md
+artifacts/implementation-plan.md
+contentpilot/node_modules/
+contentpilot/.next/
+contentpilot/out/
+contentpilot/coverage/
+contentpilot/*.tsbuildinfo
+contentpilot/.env*
+!contentpilot/.env.example
+contentpilot/data/*
+!contentpilot/data/.gitkeep
+.DS_Store
+*.log
+

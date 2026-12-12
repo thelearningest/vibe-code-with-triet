@@ -1,0 +1,17 @@
+.pixel-learning-shell[data-scene-id="module-2-html-design-prototype"] .pixel-scene-world {
+  transform: none;
+}
+
+.pixel-learning-shell[data-scene-id="module-2-html-design-prototype"] figcaption {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: right;
+}
+
+@media (min-width: 821px) {
+  .pixel-learning-shell.has-module-two-visual-dialogue[data-scene-id="module-2-html-design-prototype"] {
+    grid-template-columns: minmax(0, 1fr) minmax(460px, min(60vw, 780px));
+  }
+}
