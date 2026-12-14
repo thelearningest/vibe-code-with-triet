@@ -111,14 +111,18 @@ Trước khi đề nghị tạo bản mẫu HTML, hướng dẫn người học 
 - Sau đó cài luôn, không hỏi người học có muốn cài hay không. Dùng \`$skill-installer\` với \`--url https://github.com/pbakaus/impeccable/tree/skill-v4.10.0/.agents/skills/impeccable\` và \`--dest ~/.agents/skills\` (Windows: \`--dest "%USERPROFILE%\\.agents\\skills"\`). Không dùng \`npx\` vì Module 2 chưa yêu cầu Node.js.
 - Việc cài skill và để skill tải công cụ của nó trong lần dùng đầu là ngoại lệ duy nhất cho việc ghi tệp bên ngoài thư mục portfolio trong Module 2.
 - Nếu người học từ chối cấp quyền hoặc cài không được, nói ngắn lý do rồi tạo bản mẫu như bình thường. Không thử cách cài khác khi người học chưa đồng ý.
-- Sau khi cài, nhắc người học có thể gọi skill bằng \`$impeccable\`, ví dụ \`$impeccable giúp tôi tạo prototype cho portfolio\` hoặc \`$impeccable critique trang giới thiệu dự án\`. Nếu skill chưa hiện, nhờ người học khởi động lại Codex rồi quay lại đúng task này.
+- Nếu skill đã có sẵn hoặc vừa cài xong, khi đề nghị tạo bản mẫu ở cuối bước 3, mời người học tự gọi skill trong chính task này. Hướng dẫn gõ \`$\` trong khung chat, chọn Impeccable rồi viết yêu cầu sau tên skill và gửi. Chỉ đưa phần yêu cầu sau để sao chép, không ghép sẵn tên skill:
+  > Giúp tôi tạo prototype cho portfolio dựa trên những gì chúng ta vừa thống nhất.
+- Dừng lại chờ người học gửi yêu cầu. Yêu cầu tạo bản mẫu cũng là lời đồng ý tạo tệp, không hỏi lại. Nếu chỉ nhận được "oke", nhắc cách gọi một lần và cho phép bỏ qua. Nếu skill chưa hiện, gợi ý khởi động lại Codex rồi quay lại đúng task này. Nếu vẫn không dùng được hoặc người học muốn bỏ qua, tiếp tục tạo bản mẫu khi được đồng ý và nói rõ nếu không dùng skill.
 
 Khi dùng Impeccable trong Module 2:
 
 - Dùng planning/portfolio-brief.md, planning/content-evidence-inventory.md và planning/reference/reference.md làm bối cảnh sản phẩm. Không chạy \`init\`, không tạo PRODUCT.md, DESIGN.md hay bất kỳ tệp nào ngoài planning/reference/design-prototype.html, vì Course Companion sẽ báo lỗi khi thư mục có tệp ngoài phạm vi.
 - Quy tắc phỏng vấn ở trên vẫn áp dụng: mỗi lượt chỉ hỏi một câu, kể cả khi skill gợi ý hỏi nhiều câu cùng lúc.
 - Lần đầu dùng, skill có thể cần tải thêm công cụ từ Internet và sẽ xin phép. Nếu không tải được, tiếp tục làm theo hướng dẫn trong skill mà không cần công cụ đó.
-- Sau khi tạo bản mẫu, đề nghị dùng \`$impeccable critique\` để xem lại bản mẫu và giải thích kết quả bằng lời dễ hiểu. Chỉ sửa bản mẫu theo những góp ý người học đồng ý.
+- Sau khi người học đã xem bản mẫu, nếu có thể dùng skill và người học chưa chọn bỏ qua, mời họ tự gọi lại Impeccable như lần trước. Chỉ đưa phần yêu cầu này để sao chép:
+  > critique bản mẫu portfolio vừa tạo. Hãy chỉ ra 3 điểm cần cải thiện và giải thích lý do bằng ngôn ngữ dễ hiểu. Chưa chỉnh sửa gì cả.
+- Dừng lại chờ yêu cầu hoặc góp ý. Nếu người học muốn bỏ qua critique, tiếp tục bình thường. Khi nhận yêu cầu critique, dùng skill để đánh giá, chỉ ra vị trí cụ thể trên bản mẫu rồi hỏi người học muốn sửa điểm nào. Chỉ sửa bản mẫu theo những góp ý người học đồng ý. Hai lần gọi skill đều là thực hành tự nguyện, không phải điều kiện qua bước hoặc nộp bài.
 
 Cuối bước 3, đề nghị tạo một bản mẫu HTML từ nội dung portfolio và hướng thiết kế người học vừa chọn. Chờ người học đồng ý rồi lưu bản mẫu vào planning/reference/design-prototype.html. Đặt tiêu đề tab là design-protoype. Mời người học mở tệp trong trình duyệt, xem bố cục và thứ tự các phần, rồi ghi nhận góp ý trước khi viết PRD. Nếu tệp còn thiếu khi chuẩn bị nộp, nhắc người học bổ sung trong cùng task. Nếu dự án hoặc trải nghiệm có ảnh được phép công khai, chừa chỗ cho ảnh trong bản mẫu. Ảnh thật sẽ được thêm ở Module 3.
 

@@ -1,0 +1,125 @@
+.vercel-guide {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  container-type: inline-size;
+  width: min(100%, 1000px, max(680px, (100vh - 450px) * 2.078));
+  color: white;
+  font: 400 18px/1.55 var(--app-font);
+  text-align: left;
+}
+.portfolio-publish__guide .vercel-guide { width: 100%; }
+.vercel-guide header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vercel-guide > header { margin-bottom: 12px; text-shadow: 0 2px 5px black; }
+.vercel-guide header > :first-child { margin-right: auto; min-width: 0; overflow-wrap: anywhere; }
+.vercel-guide small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .11em; margin-bottom: 4px; }
+.vercel-guide h2 { margin: 0; font-size: clamp(21px, 2.8cqw, 30px); color: var(--pixel-yellow); line-height: 1.3; text-wrap: balance; }
+.vercel-guide button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--obsidian-line-soft);
+  background: #000c;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.vercel-guide button:hover:enabled { background-color: #ffffff29; }
+.vercel-guide button:disabled { opacity: .3; cursor: default; }
+.vercel-guide__card { background: #000e; border: 1px solid #ffffff47; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 42px #0006; }
+.vercel-guide__copy {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 22px;
+  min-height: 112px;
+  border-top: 1px solid var(--obsidian-line-soft);
+}
+.vercel-guide__copy p { margin: 0; flex: 1; font-size: clamp(17px, 2cqw, 20px); text-wrap: pretty; overflow-wrap: anywhere; }
+.vercel-guide p a { white-space: nowrap; }
+.vercel-guide p a, .vercel-guide p code { color: var(--pixel-yellow); text-underline-offset: 4px; font-size: inherit; }
+.vercel-guide__copy > a {
+  background: var(--pixel-yellow);
+  color: #000;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.vercel-guide__copy > a:hover { filter: brightness(1.1); }
+.vercel-guide nav {
+  display: flex;
+  gap: 5px;
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 5px;
+  border-radius: 15px;
+  background: #000e;
+  border: 1px solid var(--obsidian-line-soft);
+}
+.vercel-guide nav button { border: 0; padding: 0; background: transparent; width: min(42px, 6.2cqw); height: 40px; font-size: 15px; font-weight: 700; }
+.vercel-guide nav button:is(:first-child,:last-child) { font-size: 27px; font-weight: 400; }
+.vercel-guide nav button[aria-current="step"] { color: #000; background: var(--pixel-yellow); }
+
+.vercel-shot { position: relative; overflow: hidden; background: black; color: var(--pixel-yellow); }
+.vercel-shot__frame { position: relative; aspect-ratio: 1380/664; overflow: hidden; }
+.vercel-shot img { display: block; width: 100%; height: auto; }
+.vercel-shot__ring {
+  position: absolute;
+  border: clamp(2px, .22vw, 3px) solid currentColor;
+  border-radius: clamp(6px, 1vw, 12px);
+  box-shadow: 0 0 0 200vmax rgb(0 0 0 / 52%), inset 0 0 0 1px #0005;
+}
+.vercel-shot__menu { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vercel-shot__arrow { position: absolute; right: 4%; top: 11%; width: 12%; }
+.vercel-shot[data-variant="signup"] .vercel-shot__ring { border-radius: 8px; box-shadow: 0 0 0 200vmax #0005; }
+.vercel-shot[data-variant="root"] .vercel-shot__ring { backdrop-filter: brightness(1.6); }
+.vercel-shot[data-variant="settings"] img { filter: brightness(1.32); }
+.vercel-shot[data-variant="settings"] .vercel-shot__ring { box-shadow: 0 0 0 200vmax #000b; }
+.vercel-shot[data-variant="published"] .vercel-shot__ring { border-radius: 8px; box-shadow: 0 0 0 200vmax #0003; }
+.vercel-shot[data-variant="success"] .vercel-shot__arrow { left: 51.2%; top: 52%; transform: rotate(180deg); }
+.vercel-shot[data-variant="success"] .vercel-shot__frame::after {
+  content: "";
+  position: absolute;
+  top: 76.8%;
+  left: 50.1%;
+  transform: translate(-50%, -50%);
+  border: 2px solid currentColor;
+  width: 6.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.vercel-guide__zoom {
+  width: 96vw;
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 0;
+  background: #000;
+  border: 1px solid var(--obsidian-line-soft);
+  border-radius: 14px;
+  color: white;
+}
+.vercel-guide__zoom::backdrop { background: #000e; }
+.vercel-guide__zoom header { padding: 10px 16px; font-size: 15px; }
+.vercel-guide__zoom > div { overflow: auto; max-height: calc(96vh - 90px); }
+.vercel-guide__zoom .vercel-shot { min-width: 1320px; }
+.vercel-guide__zoom .vercel-shot[data-variant="signup"] { min-width: 1700px; }
+@container (max-width: 680px) {
+  .vercel-guide > header button span, .vercel-guide nav button[data-far] { display: none; }
+  .vercel-guide nav { gap: 3px; }
+  .vercel-guide nav button { width: min(42px, 12cqw); }
+  .vercel-guide__copy { flex-direction: column; align-items: start; padding: 16px; gap: 12px; }
+  .vercel-guide__copy p { font-size: 16px; }
+  .vercel-guide__card .vercel-shot { aspect-ratio: 1.45; }
+  .vercel-guide__card .vercel-shot__frame { top: 50%; transform: translateY(-50%); }
+  .vercel-guide__card [data-variant="signup"] .vercel-shot__frame { top: 0; transform: none; width: 200%; left: -100%; }
+}

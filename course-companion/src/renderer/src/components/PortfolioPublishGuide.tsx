@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import type { CourseCompanionApi, LearnerProgress, PublishedPortfolioCheckResult } from '../../../../shared/contracts'
-import publishVideo from '../assets/lesson-visuals/module-4/vercel-portfolio-captioned.mp4'
+import { VercelGuide } from './VercelGuide'
 import teacherImage from '../assets/teacher-triet.png'
 import './github-practice-guide.css'
 import './portfolio-publish-guide.css'
@@ -55,8 +55,7 @@ export function PortfolioPublishGuide({ dialogue, savedUrl, onCompleted, api }: 
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const dialog = useRef<HTMLDialogElement>(null)
-  const video = useRef<HTMLVideoElement>(null)
-  const videoButton = useRef<HTMLButtonElement>(null)
+  const guideButton = useRef<HTMLButtonElement>(null)
   const linkId = useId()
   const resultId = useId()
 
@@ -144,8 +143,8 @@ export function PortfolioPublishGuide({ dialogue, savedUrl, onCompleted, api }: 
           {dialogue.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <div className="portfolio-publish__teacher-actions">
-          <button ref={videoButton} type="button" className="github-practice__button" onClick={() => dialog.current?.showModal()}>
-            Xem lại video hướng dẫn
+          <button ref={guideButton} type="button" className="github-practice__button" onClick={() => dialog.current?.showModal()}>
+            Xem lại hướng dẫn
           </button>
         </div>
       </section>
@@ -246,22 +245,11 @@ export function PortfolioPublishGuide({ dialogue, savedUrl, onCompleted, api }: 
 
       <dialog
         ref={dialog}
-        className="portfolio-publish__video"
-        aria-label="Video hướng dẫn đưa portfolio lên Vercel"
-        onClose={() => { video.current?.pause(); videoButton.current?.focus() }}
+        className="portfolio-publish__guide"
+        aria-label="Hướng dẫn đưa portfolio lên Vercel"
+        onClose={() => guideButton.current?.focus()}
       >
-        <header>
-          <h2>Video hướng dẫn đưa portfolio lên Vercel</h2>
-          <button type="button" className="github-practice__button" onClick={() => dialog.current?.close()}>Đóng</button>
-        </header>
-        <video
-          ref={video}
-          src={publishVideo}
-          controls
-          playsInline
-          preload="metadata"
-          aria-label="Video hướng dẫn đưa portfolio lên Vercel, có phụ đề tiếng Việt"
-        />
+        <VercelGuide onClose={() => dialog.current?.close()} />
       </dialog>
     </section>
   )

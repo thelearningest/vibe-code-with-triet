@@ -57,20 +57,17 @@
 .portfolio-publish__approval input:disabled { cursor: not-allowed; }
 .portfolio-publish__approval input:focus-visible { outline: 3px solid var(--pixel-yellow); outline-offset: 2px; }
 
-.portfolio-publish__video {
-  width: min(92vw, 900px);
-  max-height: 90vh;
-  padding: 16px;
+.portfolio-publish__guide {
+  width: min(96vw, 1040px, max(680px, (94vh - 324px) * 2.078 + 40px));
+  max-width: 96vw;
+  max-height: 94vh;
+  padding: clamp(10px, 2vw, 20px);
   border: 1px solid var(--obsidian-line);
-  border-radius: var(--obsidian-radius-card);
+  border-radius: var(--obsidian-radius-panel);
   background: #000;
   color: var(--pixel-white);
-  font: 16px/1.5 var(--app-font);
 }
-.portfolio-publish__video::backdrop { background: rgba(0, 0, 0, .72); }
-.portfolio-publish__video header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-.portfolio-publish__video h2 { margin: 0; font-size: 18px; }
-.portfolio-publish__video video { display: block; width: 100%; max-height: calc(90vh - 110px); border-radius: var(--obsidian-radius-control); background: #000; }
+.portfolio-publish__guide::backdrop { background: rgba(0, 0, 0, .72); }
 
 @container (max-width: 520px) {
   .portfolio-publish__teacher { grid-template-columns: 44px minmax(0, 1fr); }

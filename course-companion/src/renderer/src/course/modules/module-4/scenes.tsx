@@ -19,7 +19,7 @@ const instructionalScenes = {
     objective: "Vercel giúp bạn làm gì?", panelLabel: 'CÙNG THỰC HÀNH',
     panelStatus: 'TỪ CODE ĐẾN WEBSITE', tone: 'neutral',
     request: "Vercel giúp bạn làm gì?", evidence: [],
-    dialogue: 'Hãy xem video để biết cách đưa portfolio lên Vercel.',
+    dialogue: 'Hãy xem hướng dẫn từng bước để biết cách đưa portfolio lên Vercel.',
     choices: [{ label: 'Tiếp tục', next: 'module-4-after-video', primary: true }]
   },
   'module-4-after-video': {

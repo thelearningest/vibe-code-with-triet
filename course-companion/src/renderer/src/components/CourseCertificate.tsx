@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
 import type { LearnerProgress } from '../../../../shared/contracts'
+import '@fontsource-variable/dancing-script'
+import '@fontsource-variable/playpen-sans'
 import teacherImage from '../assets/teacher-triet.png'
 import './course-certificate.css'
 
@@ -235,9 +237,19 @@ function drawCertificateCanvas(
   drawSpacedText(ctx, 'NGƯỜI HƯỚNG DẪN', rightX, colY + 66, 4)
 }
 
+// Keep each word intact so the handwriting joins correctly as the lines wrap.
+function letterWords(text: string, startMs: number, durationMs: number) {
+  const words = text.split(' ')
+  return words.map((word, index) => (
+    <span key={index} style={{ animationDelay: `${startMs + durationMs * index / words.length}ms` }}>
+      {index > 0 ? ' ' : ''}{word}
+    </span>
+  ))
+}
+
 export function CourseCertificate({ progress }: { progress: CertificateDateProgress }) {
   const [stage, setStage] = useState<'celebrate' | 'claim'>('celebrate')
-  const [celebrateRun, setCelebrateRun] = useState(0)
+  const [letterFinished, setLetterFinished] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [rawName, setRawName] = useState('')
   const [statusMessage, setStatusMessage] = useState('')
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -299,7 +311,6 @@ export function CourseCertificate({ progress }: { progress: CertificateDateProgr
 
   const returnToCelebrateStage = () => {
     setStage('celebrate')
-    setCelebrateRun((count) => count + 1)
     requestAnimationFrame(() => toClaimRef.current?.focus({ preventScroll: true }))
   }
 
@@ -336,10 +347,18 @@ export function CourseCertificate({ progress }: { progress: CertificateDateProgr
   if (stage === 'celebrate') {
     return (
       <section
-        key={celebrateRun}
         className="course-cert-stage course-cert-celebrate"
+        data-writing={!letterFinished}
         aria-labelledby={celebrateTitleId}
       >
+        {!letterFinished && (
+          <button
+            type="button"
+            className="course-cert-skip"
+            aria-label="Hiện toàn bộ thư"
+            onClick={() => setLetterFinished(true)}
+          />
+        )}
         <div className="course-cert-sparkles" aria-hidden="true">
           {SPARKLES.map((sparkle) => (
             <span
@@ -364,10 +383,16 @@ export function CourseCertificate({ progress }: { progress: CertificateDateProgr
           <h1 className="course-cert-celebrate__title course-cert-reveal course-cert-reveal--3" id={celebrateTitleId}>
             Chúc mừng bạn đã hoàn thành <em>khóa học</em>!
           </h1>
-          <p className="course-cert-celebrate__lead course-cert-reveal course-cert-reveal--4">
-            Vậy là chúng ta đã cùng nhau hoàn thành hết chặng đường của khoá học. Cảm ơn bạn đã kiên nhẫn đồng hành cùng mình. Chúc bạn sẽ sử dụng những kiến thức đã học được trong khoá để tạo nên những website thật đẹp, nhớ tránh xa AI slop nhen!
-          </p>
-          <div className="course-cert-reveal course-cert-reveal--5">
+          <div className="course-cert-letter">
+            <p>{letterWords('Vậy là chúng ta đã cùng nhau hoàn thành hết chặng đường của khoá học. Cảm ơn bạn đã kiên nhẫn đồng hành cùng mình.', 1500, 2300)}</p>
+            <p>
+              {letterWords('Những kỹ năng bạn học trong khoá có thể giúp bạn tạo bất kỳ dạng website nào mình muốn,', 4100, 1600)}{' '}
+              <strong>{letterWords('không chỉ mỗi portfolio.', 5700, 500)}</strong>
+            </p>
+            <p>{letterWords('Chúc bạn sẽ sử dụng những kiến thức đã học được trong khoá để tạo nên những website thật đẹp, nhớ tránh xa AI slop nhen!', 6500, 2200)}</p>
+            <p className="course-cert-signature" onAnimationEnd={() => setLetterFinished(true)}>Triết</p>
+          </div>
+          <div className="course-cert-claim-action">
             <button
               ref={toClaimRef}
               className="course-cert-btn course-cert-btn--primary"

@@ -15,28 +15,16 @@ Codex composer after typing `@site`, with `Sites – Build and deploy websites`
 at the top of the suggestion list. It is an example from the owner's own
 workspace, not evidence of a learner deployment.
 
-## Owner-approved deployment video
+## Vercel walkthrough images — 14 December 2026
 
-`vercel-portfolio-captioned.mp4` was recorded with OBS on 17 September 2026
-and approved by the owner for inclusion in `module-4-vercel-benefits`.
-The 132.9-second, 1920 × 1080 video contains the approved Vietnamese
-captions. It shows a real import, initial deployment and website visit using
-Portfolio-SMU as an example, in the separate `portfolio-smu-video-demo` project.
-It is bundled locally and is not evidence of learner Practice completion.
-Source recording and editing files: `tmp/vercel-video-2026-09-17/`.
-
-On 21 September 2026, the owner approved adding a five-second ending and quiet
-instrumental music. The ending uses the screenshot supplied that day, keeps the
-browser address visible, and shows the owner's closing caption,
-`thế là portfolio đã được published rồi, yay`.
-The original 127.9 seconds and Vietnamese captions are
-unchanged. The screenshot is an example supplied by the owner, not a fresh
-verification of the live site.
-
-The background music is an original synthesized instrumental composed for this
-edit, without third-party recordings or samples. It fades in and out and is
-normalized to a target of -26 LUFS. Editing inputs, the original silent backup,
-`render.py`, and playback evidence are in `tmp/vercel-video-update-2026-09-21/`.
+The lesson and the Practice replay share the 12 steps in `VercelGuide`.
+Images in `vercel-guide/` come from the approved local prototype. The signed-out
+home page was captured on 14 December 2026. The dashboard, configuration,
+deployment and portfolio images are crops of the owner's 17 September 2026
+OBS recording. The final address bar comes from the owner's 21 September
+screenshot. Highlights and captions are separate from the source pixels.
+The portfolio and repository are examples only. The guide does not check
+the learner's deployment or change their progress.
 
 ## Browser captures
 

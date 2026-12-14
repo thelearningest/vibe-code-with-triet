@@ -12,6 +12,8 @@ Từ giờ, mỗi lần bạn muốn xem lại bản portfolio hiện tại củ
 
 Bây giờ, bản portfolio của bạn đang ở môi trường local, tức là chỉ tồn tại trong máy tính của bạn. Đừng copy link mà bạn thấy trên trình duyệt rồi gửi cho người khác xem portfolio, sẽ có vấn đề đấy :> Module 4 sẽ chỉ bạn cách để triển khai website trên cloud để người khác xem được. 
 
+Nếu bạn cảm thấy website của mình chưa đẹp nhưng không biết phải cải thiện chỗ nào, hãy thử dùng lại skill Impeccable mà bạn đã học ở Module 2 nhé.
+
 ## Debug cùng coding agent
 
 Okay, bây giờ bạn đã có một implementation plan và bắt đầu thực hiện nó. Đến giai đoạn này, có một điều mình chắc chắn bạn sẽ không thể tránh khỏi. Đó chính là gặp bug (lỗi phần mềm). Hiện tại coding agent chưa phát triển đến mức làm hoàn hảo mọi yêu cầu của bạn mà không có tí lỗi nào.

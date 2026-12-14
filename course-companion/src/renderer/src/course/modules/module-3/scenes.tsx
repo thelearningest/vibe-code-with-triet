@@ -20,7 +20,7 @@ export const moduleThreeScenes = {
     panelStatus: 'CHẠY TRÊN MÁY CỦA BẠN', tone: 'neutral',
     request: 'Nhờ agent chạy portfolio và gửi đường dẫn để xem.',
     evidence: [],
-    dialogue: "Từ giờ, mỗi lần bạn muốn xem lại bản portfolio hiện tại của mình, bạn có thể nhắn cho agent “Hãy chạy lại portfolio và gửi tôi đường dẫn để xem trên trình duyệt.”\n\nBây giờ, bản portfolio của bạn đang ở môi trường local, tức là chỉ tồn tại trong máy tính của bạn. Đừng copy link mà bạn thấy trên trình duyệt rồi gửi cho người khác xem portfolio, sẽ có vấn đề đấy :> Module 4 sẽ chỉ bạn cách để triển khai website trên cloud để người khác xem được.",
+    dialogue: "Từ giờ, mỗi lần bạn muốn xem lại bản portfolio hiện tại của mình, bạn có thể nhắn cho agent “Hãy chạy lại portfolio và gửi tôi đường dẫn để xem trên trình duyệt.”\n\nBây giờ, bản portfolio của bạn đang ở môi trường local, tức là chỉ tồn tại trong máy tính của bạn. Đừng copy link mà bạn thấy trên trình duyệt rồi gửi cho người khác xem portfolio, sẽ có vấn đề đấy :> Module 4 sẽ chỉ bạn cách để triển khai website trên cloud để người khác xem được.\n\nNếu bạn cảm thấy website của mình chưa đẹp nhưng không biết phải cải thiện chỗ nào, hãy thử dùng lại skill Impeccable mà bạn đã học ở Module 2 nhé.",
     highlightTerms: ['local'],
     choices: [{ label: 'Debug cùng coding agent', next: 'module-3-debugging-intro', primary: true }]
   },

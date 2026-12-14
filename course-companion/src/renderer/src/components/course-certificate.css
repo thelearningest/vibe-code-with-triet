@@ -1,11 +1,20 @@
 /* Final course completion celebration & certificate generator for module-4-complete. */
-.pixel-learning-shell[data-scene-id="module-4-complete"] {
+main.pixel-learning-shell[data-scene-id="module-4-complete"] {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
   overflow-x: hidden;
   overflow-y: auto;
   background: var(--obsidian-canvas);
+}
+
+main.pixel-learning-shell[data-scene-id="module-4-complete"] .pixel-hud {
+  position: sticky;
+  width: 100%;
+  flex-shrink: 0;
 }
 
 .pixel-learning-shell[data-scene-id="module-4-complete"] .pixel-scene-world {
@@ -54,6 +63,10 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* Keep the dots clear of the Vietnamese tone marks. */
+  mask-image: linear-gradient(to right, black, transparent max(4%, 50% - 335px),
+    transparent min(96%, 50% + 335px), black),
+    linear-gradient(black, transparent 23%, transparent 88%, black);
 }
 
 .course-cert-sparkles span {
@@ -65,10 +78,11 @@
 }
 
 .course-cert-celebrate__inner {
-  max-width: 760px;
+  width: min(100%, 760px);
+  min-width: 0;
   display: grid;
   justify-items: center;
-  gap: 20px;
+  gap: clamp(10px, 1.8vh, 18px);
 }
 
 .course-cert-celebrate__seal {
@@ -114,12 +128,63 @@
   color: var(--pixel-yellow);
 }
 
-.course-cert-celebrate__lead {
+.course-cert-letter {
+  width: min(100%, 670px);
+  display: grid;
+  gap: .48em;
+  font: 400 23px/1.45 "Playpen Sans Variable", sans-serif;
+  color: #fff6e3;
+  text-wrap: balance;
+}
+
+.course-cert-letter p {
   margin: 0;
-  max-width: 580px;
-  color: var(--pixel-muted);
-  font-size: 18px;
-  line-height: 1.6;
+}
+
+.course-cert-letter strong {
+  font-weight: 700;
+  color: var(--pixel-yellow);
+  white-space: nowrap;
+}
+
+.course-cert-signature {
+  font-family: "Dancing Script Variable", cursive;
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--pixel-yellow);
+}
+
+.course-cert-skip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  outline-offset: -6px;
+}
+
+.course-cert-celebrate[data-writing="true"] .course-cert-letter span {
+  animation: course-cert-ink .42s ease-out backwards;
+}
+
+.course-cert-celebrate[data-writing="true"] .course-cert-signature {
+  animation: course-cert-ink .65s ease-out 9s backwards;
+}
+
+.course-cert-celebrate[data-writing="true"] .course-cert-claim-action {
+  visibility: hidden;
+}
+
+.course-cert-celebrate[data-writing="false"] .course-cert-reveal {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes course-cert-ink {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .course-cert-reveal {
@@ -130,8 +195,6 @@
 .course-cert-reveal--1 { animation-delay: .15s; }
 .course-cert-reveal--2 { animation-delay: .55s; }
 .course-cert-reveal--3 { animation-delay: .95s; }
-.course-cert-reveal--4 { animation-delay: 1.5s; }
-.course-cert-reveal--5 { animation-delay: 2.1s; }
 .course-cert-reveal--a { animation-delay: .05s; }
 .course-cert-reveal--b { animation-delay: .2s; }
 
@@ -299,9 +362,20 @@
   .course-cert-form {
     padding: 22px;
   }
+}
 
-  .course-cert-celebrate__lead {
-    font-size: 16px;
+@media (max-height: 800px), (max-width: 600px) {
+  .course-cert-celebrate {
+    padding-block: 16px;
+  }
+
+  .course-cert-celebrate__seal {
+    width: 68px;
+    height: 68px;
+  }
+
+  .course-cert-celebrate__title {
+    font-size: clamp(30px, 4vw, 44px);
   }
 }
 

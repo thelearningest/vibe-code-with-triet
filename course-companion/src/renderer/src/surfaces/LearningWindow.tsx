@@ -43,6 +43,7 @@ import m2PrdReviewImage from '../assets/lesson-visuals/m2-prd-review.webp'
 import m2ImplementationPlanImage from '../assets/lesson-visuals/m2-implementation-plan.webp'
 import m2AssessmentImage from '../assets/lesson-visuals/m2-assessment.webp'
 import m2PafoliosImage from '../assets/lesson-visuals/m2-pafolios.webp'
+import impeccableDemo from '../assets/lesson-visuals/m2-impeccable.gif'
 import prototypeThumbnail from '../assets/lesson-visuals/m3-prototype-preview.png'
 import '../components/course-prototype.css'
 import m2AwwwardsImage from '../assets/lesson-visuals/m2-awwwards.webp'
@@ -57,7 +58,7 @@ import m3GithubBranchesImage from '../assets/lesson-visuals/m3-github-branches.p
 import m3GitignoreEnvImage from '../assets/lesson-visuals/m3-gitignore-env.png'
 import m4ProjectsOverviewImage from '../assets/lesson-visuals/module-4/vercel-projects-overview.png'
 import m4SitesMentionImage from '../assets/lesson-visuals/module-4/codex-sites-mention.png'
-import m4PortfolioVideo from '../assets/lesson-visuals/module-4/vercel-portfolio-captioned.mp4'
+import { VercelGuide } from '../components/VercelGuide'
 import { PracticeBrief } from '../components/PracticeBrief'
 import { PracticeStartPrompt } from '../components/PracticeStartPrompt'
 import { TeacherWorkspace } from '../components/TeacherWorkspace'
@@ -1249,6 +1250,12 @@ const sceneVisuals: Partial<Record<SceneId, LessonVisual>> = {
     image: m2PafoliosImage,
     alt: 'Ảnh chụp Pafolios với hai portfolio được tuyển chọn',
     caption: 'Pafolios',
+    fit: 'contain'
+  },
+  'module-2-impeccable-skill': {
+    image: impeccableDemo,
+    alt: 'Minh hoạ cách gõ $, chọn Impeccable, viết yêu cầu tạo prototype cho portfolio rồi gửi.',
+    caption: 'Mỗi khi muốn sử dụng một skill, bạn chỉ cần gọi tên skill đó, sau đó viết yêu cầu của mình như bình thường.',
     fit: 'contain'
   },
   'module-2-html-design-prototype': {
@@ -3445,12 +3452,12 @@ export function LearningWindow() {
     && Boolean(lessonVisual)
     && Boolean(secondaryLessonVisual)
     && !usesLessonBoard
-  const isCoursePrototype = displayedSceneId === 'module-2-html-design-prototype'
+  const hasModuleTwoCaption = scene.lessonId === 'module-2' && Boolean(lessonVisual?.caption) && !secondaryLessonVisual
   const usesModuleTwoVisualDialogue = scene.lessonId === 'module-2'
     && canShowSceneMedia
     && Boolean(lessonVisual)
     && !usesLessonBoard
-    && (showsSceneTitle || usesModuleTwoVisualGallery || isCoursePrototype)
+    && (showsSceneTitle || usesModuleTwoVisualGallery || hasModuleTwoCaption)
   const pageBackControl = (
     <button
       className="pixel-page-back"
@@ -3606,7 +3613,7 @@ export function LearningWindow() {
                 isApprovalTour={isApprovalTour}
                 visual={lessonVisual}
               />
-              {(isCoursePrototype || displayedSceneId === 'module-3-git-push' || displayedSceneId === 'module-3-github-intro' || displayedSceneId === 'module-3-git-merge' || displayedSceneId === 'module-4-hosting-intro' || lessonVisual.annotations) && lessonVisual.caption ? (
+              {(hasModuleTwoCaption || displayedSceneId === 'module-3-git-push' || displayedSceneId === 'module-3-github-intro' || displayedSceneId === 'module-3-git-merge' || displayedSceneId === 'module-4-hosting-intro' || lessonVisual.annotations) && lessonVisual.caption ? (
                 <figcaption>{lessonVisual.caption}</figcaption>
               ) : null}
               {canExpandLessonVisual ? (
@@ -3625,19 +3632,7 @@ export function LearningWindow() {
 
       {isModuleOneOpening && scene.dialogue ? <ModuleOneOpening content={scene.dialogue} /> : null}
 
-      {isVercelTutorial ? (
-        <div className="pixel-vercel-tutorial-stage">
-          <p>{scene.dialogue}</p>
-          <video
-            className="pixel-vercel-tutorial"
-            src={m4PortfolioVideo}
-            controls
-            playsInline
-            preload="metadata"
-            aria-label="Video hướng dẫn đưa portfolio lên Vercel, có phụ đề tiếng Việt"
-          />
-        </div>
-      ) : null}
+      {isVercelTutorial ? <VercelGuide label={scene.dialogue} /> : null}
 
       {isGitHubPractice ? (
         <GitHubPracticeGuide
