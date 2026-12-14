@@ -13,8 +13,9 @@ import {
 } from './codex-configuration-normalizer.ts'
 
 const THREAD_ID = /^[A-Za-z0-9_-]{1,160}$/
+// Bounds the whole history. Do not also cap one line: a single message with a
+// few screenshots is several MB, and rejecting it locks the learner's Practice.
 const MAX_ROLLOUT_BYTES = 128 * 1024 * 1024
-const MAX_LINE_LENGTH = 2 * 1024 * 1024
 
 type ReadThread = {
   id: unknown
@@ -203,7 +204,6 @@ export class CodexTaskMetadataReader {
     })
     try {
       for await (const line of lines) {
-        if (line.length > MAX_LINE_LENGTH) throw new Error('PRACTICE_METADATA_LINE_INVALID')
         let item: Record<string, unknown> | null = null
         try {
           item = record(JSON.parse(line))
