@@ -149,7 +149,7 @@ Làm lần lượt bốn bước. Ở bước cuối, app sẽ tự kiểm tra r
    - GitHub mở trang repo còn trống. Ở ô **Quick setup**, giữ lựa chọn **HTTPS** rồi bấm nút sao chép ở cuối ô link.
 3. **Nhờ agent push portfolio lên repo.** Sao chép prompt dưới đây, dán vào task Codex của portfolio, rồi dán link repo vừa sao chép ngay sau chữ “Link repo:”.
 
-   > Hãy push portfolio này lên repo GitHub có link bên dưới. Trước khi push, kiểm tra để chắc trong code không có secret hay thông tin riêng tư. Giữ các tệp hướng dẫn và tài liệu lập kế hoạch của khóa học trên máy. Khi commit, chỉ chọn những tệp thuộc phiên bản website cần đưa lên GitHub. Nếu cần đăng nhập GitHub, hãy hướng dẫn tôi từng bước. Push xong thì báo cho tôi.
+   > Hãy push portfolio này lên repo GitHub có link bên dưới. Trước khi push, kiểm tra để chắc trong code không có secret hay thông tin riêng tư. Giữ các tệp hướng dẫn và tài liệu lập kế hoạch của khóa học trên máy. Khi commit, chỉ chọn những tệp thuộc phiên bản website cần đưa lên GitHub. Nếu cần đăng nhập GitHub, hãy kiểm tra các công cụ có sẵn trên máy và ưu tiên hướng dẫn tôi đăng nhập qua trình duyệt bằng GitHub CLI hoặc Git Credential Manager. Không yêu cầu tôi tự tạo Personal Access Token. Nếu cần cài thêm công cụ, hãy giải thích và hỏi ý kiến tôi trước. Push xong thì báo cho tôi.
    >
    > Link repo:
 

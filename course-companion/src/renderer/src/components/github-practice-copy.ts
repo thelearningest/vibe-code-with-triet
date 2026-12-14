@@ -2,7 +2,7 @@ import type { PortfolioGitHubCheckResult } from '../../../../shared/contracts'
 import { moduleThreeLocalFilesInstruction } from '../../../../shared/module-three-prompts'
 
 export const githubPushPrompt = 'Hãy push portfolio này lên repo GitHub có link bên dưới. Trước khi push, kiểm tra để chắc trong code không có secret hay thông tin riêng tư. '
-  + moduleThreeLocalFilesInstruction + ' Nếu cần đăng nhập GitHub, hãy hướng dẫn tôi từng bước. Push xong thì báo cho tôi.\n\nLink repo: '
+  + moduleThreeLocalFilesInstruction + ' Nếu cần đăng nhập GitHub, hãy kiểm tra các công cụ có sẵn trên máy và ưu tiên hướng dẫn tôi đăng nhập qua trình duyệt bằng GitHub CLI hoặc Git Credential Manager. Không yêu cầu tôi tự tạo Personal Access Token. Nếu cần cài thêm công cụ, hãy giải thích và hỏi ý kiến tôi trước. Push xong thì báo cho tôi.\n\nLink repo: '
 
 export const githubCheckMessages: Record<Exclude<PortfolioGitHubCheckResult['status'], 'passed'>, string> = {
   'invalid-link': 'Link này chưa phải link repo GitHub. Link đúng có dạng github.com/tên-tài-khoản/tên-repo.',
