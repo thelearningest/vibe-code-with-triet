@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { access } from 'node:fs/promises'
 import { homedir } from 'node:os'
-import { join, posix } from 'node:path'
+import { posix, win32 } from 'node:path'
 import { promisify } from 'node:util'
 
 const execute = promisify(execFile)
@@ -34,19 +34,20 @@ export class CodexRuntimeError extends Error {
 export const minimumCodexVersion = '0.164.0'
 type RuntimeSource = 'codex-desktop' | 'chatgpt-desktop' | 'inherited' | 'standalone'
 type RuntimeCandidate = { command: string; source: RuntimeSource }
+type RuntimeResult = (RuntimeCandidate & { status: 'ready'; version: string }) | CodexRuntimeFailure
 type CodexRuntimeFailure = { source: RuntimeSource } & (
   { status: 'outdated'; version: string } | { status: 'missing' | 'unverified'; version?: never }
 )
 
 // Resolve afresh on each connection: the desktop updater can replace its runtime
 // while Course Companion remains open. Never assume PATH tracks desktop updates.
-async function findCandidate(deps: RuntimeDependencies): Promise<RuntimeCandidate> {
+async function findDesktop(deps: RuntimeDependencies): Promise<RuntimeCandidate | undefined> {
   if (deps.platform === 'win32') {
     try {
       const location = (await deps.run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
         "Get-AppxPackage -Name OpenAI.Codex | Select-Object -First 1 -ExpandProperty InstallLocation"
       ])).trim()
-      const candidate = location ? join(location, 'app', 'resources', 'codex.exe') : ''
+      const candidate = location ? win32.join(location, 'app', 'resources', 'codex.exe') : ''
       if (candidate && await deps.exists(candidate)) return { command: candidate, source: 'codex-desktop' }
     } catch { /* A standalone CLI installation may be the only available runtime. */ }
   }
@@ -60,26 +61,46 @@ async function findCandidate(deps: RuntimeDependencies): Promise<RuntimeCandidat
       }
     }
   }
-  // An inherited path can still exist after the desktop app has updated. Prefer
-  // the current installation above; use the inherited runtime only as a fallback.
-  if (deps.env.CODEX_APP_RUNTIME_CLI_PATH
-    && await deps.exists(deps.env.CODEX_APP_RUNTIME_CLI_PATH)) {
-    return { command: deps.env.CODEX_APP_RUNTIME_CLI_PATH, source: 'inherited' }
-  }
-  return { command: 'codex', source: 'standalone' }
 }
 
-export async function inspectCodexRuntime(deps: RuntimeDependencies = defaults): Promise<
-  (RuntimeCandidate & { status: 'ready'; version: string }) | CodexRuntimeFailure
-> {
-  const { command, source } = await findCandidate(deps)
-  let output: string
-  try {
-    output = await deps.run(command, ['--version'])
-  } catch (error) {
-    const missing = source === 'standalone' && (error as NodeJS.ErrnoException)?.code === 'ENOENT'
-    return { status: missing ? 'missing' : 'unverified', source }
+async function* runtimeCandidates(deps: RuntimeDependencies): AsyncGenerator<RuntimeCandidate> {
+  const desktop = await findDesktop(deps)
+  if (desktop) yield desktop
+
+  const inherited = deps.env.CODEX_APP_RUNTIME_CLI_PATH
+  if (inherited && (!desktop || win32.relative(desktop.command, inherited) !== '') && await deps.exists(inherited)) {
+    yield { command: inherited, source: 'inherited' }
   }
+  yield { command: 'codex', source: 'standalone' }
+}
+
+export async function inspectCodexRuntime(deps: RuntimeDependencies = defaults): Promise<RuntimeResult> {
+  let blockedDesktop = false
+  for await (const { command, source } of runtimeCandidates(deps)) {
+    let output: string
+    try {
+      output = await deps.run(command, ['--version'])
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException)?.code
+      // A WindowsApps file can exist while Windows refuses to spawn it.
+      // Only that denial permits switching away from an installed desktop.
+      if (deps.platform === 'win32' && (code === 'EPERM' || code === 'EACCES')
+        && (source === 'codex-desktop' || blockedDesktop)) {
+        blockedDesktop = true
+        continue
+      }
+      if (source === 'standalone' && code === 'ENOENT') {
+        if (blockedDesktop) break
+        return { status: 'missing', source }
+      }
+      return { status: 'unverified', source }
+    }
+    return checkVersion(output, { command, source })
+  }
+  return { status: 'unverified', source: 'codex-desktop' }
+}
+
+function checkVersion(output: string, { command, source }: RuntimeCandidate): RuntimeResult {
   const match = /^codex-cli ((\d+)\.(\d+)\.\d+(?:[-+][\w.-]+)?)\s*$/m.exec(output)
   if (!match?.[1]) return { status: 'unverified', source }
   const version = match[1]

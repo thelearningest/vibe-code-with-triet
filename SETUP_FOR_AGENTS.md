@@ -34,10 +34,11 @@ Check the OS, Git (if cloning), Node.js and npm. Node must be 22.12 or newer.
   The Windows launcher handles missing Node with winget. If it reports winget
   is unavailable, guide the learner through the official Node.js LTS installer.
   Refresh the command environment after installation if necessary. When using
-  Codex Desktop, preserve its `CODEX_APP_RUNTIME_CLI_PATH`. If it is unset
-  and the CLI is missing from PATH, check the installed OpenAI.Codex Appx
-  package for `app/resources/codex.exe` and pass that existing executable in
-  the launch environment.
+  Codex Desktop, preserve its `CODEX_APP_RUNTIME_CLI_PATH`. Windows can deny
+  execution of the bundled `WindowsApps` CLI even when the file exists. On
+  `EPERM` or `EACCES` there, Course Companion checks the inherited CLI next,
+  then PATH if the inherited CLI is absent or also blocked. Do not replace
+  a working inherited path with the WindowsApps path.
 
 ## Launch from the course root
 
@@ -68,8 +69,15 @@ use for Practice.
   choosing how to update it. Updating another copy may leave the result unchanged.
 - With `missing`, help the learner get a compatible Codex installation. With
   `unverified`, inspect the selected installation before choosing a recovery
-  step. With `unknown` or a missing readiness result, report that the version
-  could not be checked. If an older Course Companion instance is still running,
+  step. On Windows, if the packaged CLI is blocked, check whether Codex
+  supplied a runnable `%LOCALAPPDATA%\OpenAI\Codex\bin\<build-id>\codex.exe`.
+  Verify that exact file with `--version`. If needed, pass its absolute path
+  as `CODEX_APP_RUNTIME_CLI_PATH` for this launch only. An already running
+  Course Companion keeps its old environment, so ask the learner to close
+  it before relaunching with a changed path. Do not elevate privileges or
+  change WindowsApps permissions.
+- With `unknown` or a missing readiness result, report that the version could
+  not be checked. If an older Course Companion instance is still running,
   ask the learner to close and reopen it when convenient.
 
 Give setup feedback in chat. The learner may already be using the course window
