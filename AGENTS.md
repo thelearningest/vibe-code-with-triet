@@ -1,4 +1,4 @@
-# Vibe Code with Triet
+# Vibecode with Triet
 
 ## Learner setup and launch
 

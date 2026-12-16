@@ -1,6 +1,6 @@
 # Course Companion — Hướng dẫn bắt đầu
 
-Chào bạn! Course Companion là nơi bạn học Vibe Code with Triet, xem ví dụ và theo
+Chào bạn! Course Companion là nơi bạn học Vibecode with Triet, xem ví dụ và theo
 dõi hành trình xây portfolio của mình. Khi đến phần thực hành, bạn sẽ làm
 việc cùng Codex, rồi quay về đây để xem lại kết quả và học tiếp.
 

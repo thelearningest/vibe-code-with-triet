@@ -1,4 +1,4 @@
-# Vibe Code with Triet
+# Vibecode with Triet
 
 > Dùng Codex để học Codex
 > Khoá học vibecoding cho người non-technical
@@ -33,13 +33,13 @@ làm việc có thể áp dụng khi muốn xây một công cụ hay ứng dụ
   - [Bước 3 — Bắt đầu học](#bước-3--bắt-đầu-học)
 - [Tài khoản và tiến độ](#tài-khoản-và-tiến-độ)
 - [Khi cần trợ giúp](#khi-cần-trợ-giúp)
-- [Những người xây dựng Vibe Code with Triet](#những-người-xây-dựng-vibe-code-with-triet)
+- [Những người xây dựng Vibecode with Triet](#những-người-xây-dựng-vibecode-with-triet)
 
 ## Từ ý tưởng đến portfolio của bạn
 
 ```mermaid
 flowchart LR
-    accTitle: Hành trình học Vibe Code with Triet
+    accTitle: Hành trình học Vibecode with Triet
     accDescr: Làm quen với Codex, lên kế hoạch portfolio, xây và kiểm tra trên máy, rồi phát hành website để chia sẻ.
     A("01 · Làm quen<br/>Bạn và Codex") --> B("02 · Lên kế hoạch<br/>Portfolio của bạn")
     B --> C("03 · Xây và kiểm tra<br/>Từng phần trên máy")
@@ -166,7 +166,7 @@ Tạo một thư mục trống, mở thư mục đó trong Codex, rồi dán
 đoạn sau vào một task mới.
 
 ```text
-Mở khóa học Vibe Code with Triet giúp mình. Nếu thư mục này chưa có khóa học,
+Mở khóa học Vibecode with Triet giúp mình. Nếu thư mục này chưa có khóa học,
 hãy tải từ https://github.com/thelearningest/vibe-code-with-triet.git.
 
 Mình đồng ý cho bạn tải khóa học và cài các công cụ cần thiết để mở
@@ -210,7 +210,7 @@ Gửi tin nhắn xong, bạn chỉ cần chờ app khoá học mở. Nếu máy 
 
 Bạn sẽ thấy nội dung của khoá học hiện ra sau khi coding agents đã tải các công cụ cần thiết. Việc của bạn sau đó chỉ đơn giản là tận hưởng khoá học!
 
-## Những người xây dựng Vibe Code with Triet
+## Những người xây dựng Vibecode with Triet
 
 [<img src="https://github.com/thelearningest.png?size=96" width="48" height="48" alt=""> **Nguyễn Minh Triết**](https://github.com/thelearningest)<br>
 Nội dung khóa học, thiết kế trải nghiệm học tập và phát triển ứng dụng.

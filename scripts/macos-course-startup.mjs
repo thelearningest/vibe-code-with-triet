@@ -69,19 +69,19 @@ async function confirmInstall(formattedPlan) {
 }
 
 const welcomeArt = [
-  '██╗   ██╗██╗██████╗ ███████╗     ██████╗ ██████╗ ██████╗ ███████╗',
-  '██║   ██║██║██╔══██╗██╔════╝    ██╔════╝██╔═══██╗██╔══██╗██╔════╝',
-  '██║   ██║██║██████╔╝█████╗      ██║     ██║   ██║██║  ██║█████╗',
-  '╚██╗ ██╔╝██║██╔══██╗██╔══╝      ██║     ██║   ██║██║  ██║██╔══╝',
-  ' ╚████╔╝ ██║██████╔╝███████╗    ╚██████╗╚██████╔╝██████╔╝███████╗',
-  '  ╚═══╝  ╚═╝╚═════╝ ╚══════╝     ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝',
+  '██╗   ██╗██╗██████╗ ███████╗ ██████╗ ██████╗ ██████╗ ███████╗',
+  '██║   ██║██║██╔══██╗██╔════╝██╔════╝██╔═══██╗██╔══██╗██╔════╝',
+  '██║   ██║██║██████╔╝█████╗  ██║     ██║   ██║██║  ██║█████╗',
+  '╚██╗ ██╔╝██║██╔══██╗██╔══╝  ██║     ██║   ██║██║  ██║██╔══╝',
+  ' ╚████╔╝ ██║██████╔╝███████╗╚██████╗╚██████╔╝██████╔╝███████╗',
+  '  ╚═══╝  ╚═╝╚═════╝ ╚══════╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝',
   '',
-  '                           WITH TRIET'
+  '                         WITH TRIET'
 ]
 
 function renderWelcomeTitle(stream = process.stdout) {
   const width = Math.max(...welcomeArt.map((line) => line.length))
-  if (stream.columns && stream.columns < width + 2) return 'VIBE CODE WITH TRIET'
+  if (stream.columns && stream.columns < width + 2) return 'VIBECODE WITH TRIET'
   const useColor = stream.isTTY && !process.env.NO_COLOR
   if (!useColor) return welcomeArt.map((line) => `  ${line}`).join('\n')
   // Gold fill with a darker gold shadow, using 256-color codes that Terminal.app supports.

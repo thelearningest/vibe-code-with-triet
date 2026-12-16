@@ -5,7 +5,7 @@
                     _____/   / \   \_____
               _____/  [ I D E A S ]      \_____
              /      o=================o         \
-            /_______|     VIBE CODE    |_________\
+            /_______|     VIBECODE     |_________\
                     |    WITH TRIET    |
                _____|__________________|_____
               /      \   \  \|/  /   /      \
@@ -24,7 +24,7 @@
    SETUP  [..........]   TOOLS  pending    TEACHER  waiting
   ------------------------------------------------------------------
 
-Welcome to Vibe Code with Triet!
+Welcome to Vibecode with Triet!
 
 Thanks for trying our course. We'll help you get everything ready.
 
