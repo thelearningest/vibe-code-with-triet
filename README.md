@@ -1,4 +1,4 @@
-# Vibecoding 101
+# Vibe Code with Triet
 
 > Dùng Codex để học Codex
 > Khoá học vibecoding cho người non-technical
@@ -33,12 +33,13 @@ làm việc có thể áp dụng khi muốn xây một công cụ hay ứng dụ
   - [Bước 3 — Bắt đầu học](#bước-3--bắt-đầu-học)
 - [Tài khoản và tiến độ](#tài-khoản-và-tiến-độ)
 - [Khi cần trợ giúp](#khi-cần-trợ-giúp)
+- [Những người xây dựng Vibe Code with Triet](#những-người-xây-dựng-vibe-code-with-triet)
 
 ## Từ ý tưởng đến portfolio của bạn
 
 ```mermaid
 flowchart LR
-    accTitle: Hành trình học Vibecoding 101
+    accTitle: Hành trình học Vibe Code with Triet
     accDescr: Làm quen với Codex, lên kế hoạch portfolio, xây và kiểm tra trên máy, rồi phát hành website để chia sẻ.
     A("01 · Làm quen<br/>Bạn và Codex") --> B("02 · Lên kế hoạch<br/>Portfolio của bạn")
     B --> C("03 · Xây và kiểm tra<br/>Từng phần trên máy")
@@ -165,8 +166,8 @@ Tạo một thư mục trống, mở thư mục đó trong Codex, rồi dán
 đoạn sau vào một task mới.
 
 ```text
-Mở khóa học Vibecoding 101 giúp mình. Nếu thư mục này chưa có khóa học,
-hãy tải từ https://github.com/thelearningest/Vibe-coding-101.git.
+Mở khóa học Vibe Code with Triet giúp mình. Nếu thư mục này chưa có khóa học,
+hãy tải từ https://github.com/thelearningest/vibe-code-with-triet.git.
 
 Mình đồng ý cho bạn tải khóa học và cài các công cụ cần thiết để mở
 Course Companion. Hãy làm theo SETUP_FOR_AGENTS.md và mở ứng dụng giúp mình.
@@ -191,11 +192,11 @@ Nếu chưa biết cách mở thư mục trong Codex, bạn làm theo năm bư�
    ![Hộp Create project với nút Add trong mục Source folders](docs/assets/readme/codex-folder-2-create-project.png)
 
 4. Cửa sổ chọn thư mục mở ra. Chọn **Documents** ở cột bên trái, bấm
-   **New Folder**, đặt tên `vibecoding-101`, bấm **Create**, rồi bấm **Open**.
+   **New Folder**, đặt tên `vibe-code-with-triet`, bấm **Create**, rồi bấm **Open**.
 
    ![Hộp New Folder tạo thư mục mới trong Documents](docs/assets/readme/codex-folder-3-new-folder.png)
 
-5. Kiểm tra ô **Project name**. Nếu ô còn trống, nhập `vibecoding-101`. Bấm
+5. Kiểm tra ô **Project name**. Nếu ô còn trống, nhập `vibe-code-with-triet`. Bấm
    **Create project**.
 
 Ảnh được chụp trên macOS. Trên Windows, các nút có tên tương tự.
@@ -209,6 +210,10 @@ Gửi tin nhắn xong, bạn chỉ cần chờ app khoá học mở. Nếu máy 
 
 Bạn sẽ thấy nội dung của khoá học hiện ra sau khi coding agents đã tải các công cụ cần thiết. Việc của bạn sau đó chỉ đơn giản là tận hưởng khoá học!
 
+## Những người xây dựng Vibe Code with Triet
 
+[<img src="https://github.com/thelearningest.png?size=96" width="48" height="48" alt=""> **Nguyễn Minh Triết**](https://github.com/thelearningest)<br>
+Nội dung khóa học, thiết kế trải nghiệm học tập và phát triển ứng dụng.
 
-
+[<img src="https://github.com/DiligentPenguinn.png?size=96" width="48" height="48" alt=""> **Hoàng Duy**](https://github.com/DiligentPenguinn)<br>
+Nền tảng kỹ thuật, tích hợp Codex, hệ thống Teacher và các tính năng thực hành.

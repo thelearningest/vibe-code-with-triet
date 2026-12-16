@@ -5,8 +5,8 @@
                     _____/   / \   \_____
               _____/  [ I D E A S ]      \_____
              /      o=================o         \
-            /_______|    VIBECODING    |_________\
-                    |       101        |
+            /_______|     VIBE CODE    |_________\
+                    |    WITH TRIET    |
                _____|__________________|_____
               /      \   \  \|/  /   /      \
              /  o  o  \   \  V  /   /  o  o  \
@@ -24,7 +24,7 @@
    SETUP  [..........]   TOOLS  pending    TEACHER  waiting
   ------------------------------------------------------------------
 
-Welcome to Vibecoding 101!
+Welcome to Vibe Code with Triet!
 
 Thanks for trying our course. We'll help you get everything ready.
 

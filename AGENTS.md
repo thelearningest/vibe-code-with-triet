@@ -1,4 +1,4 @@
-# Vibecoding 101
+# Vibe Code with Triet
 
 ## Learner setup and launch
 
