@@ -8,6 +8,7 @@ const execute = promisify(execFile)
 const options = { encoding: 'utf8' as const, windowsHide: true, timeout: 5000, maxBuffer: 16 * 1024 }
 
 type RuntimeDependencies = {
+  packaged?: boolean
   platform: NodeJS.Platform
   env: NodeJS.ProcessEnv
   home: string
@@ -16,6 +17,7 @@ type RuntimeDependencies = {
 }
 
 const defaults: RuntimeDependencies = {
+  packaged: Boolean(process.versions.electron && !process.defaultApp),
   platform: process.platform,
   env: process.env,
   home: homedir(),
@@ -24,11 +26,13 @@ const defaults: RuntimeDependencies = {
 }
 
 export class CodexRuntimeError extends Error {
-  readonly code = 'CODEX_RUNTIME_INCOMPATIBLE'
-
-  constructor(readonly result: CodexRuntimeFailure) {
+  constructor(result: CodexRuntimeFailure) {
     super('Codex CLI compatibility check failed: ' + result.status)
+    this.result = result
   }
+
+  readonly result: CodexRuntimeFailure
+  readonly code = 'CODEX_RUNTIME_INCOMPATIBLE'
 }
 
 export const minimumCodexVersion = '0.164.0'
@@ -54,13 +58,44 @@ async function findDesktop(deps: RuntimeDependencies): Promise<RuntimeCandidate 
   if (deps.platform === 'darwin') {
     for (const root of ['/Applications', posix.join(deps.home, 'Applications')]) {
       for (const name of ['Codex.app', 'ChatGPT.app']) {
-        const candidate = posix.join(root, name, 'Contents', 'Resources', 'codex')
-        if (await deps.exists(candidate)) {
-          return { command: candidate, source: name === 'Codex.app' ? 'codex-desktop' : 'chatgpt-desktop' }
+        const paths = ['codex']
+        if (deps.packaged) paths.push('codex-cli/CodexCLI.app/Contents/MacOS/codex', 'codex-cli/bin/codex')
+        for (const path of paths) {
+          const candidate = posix.join(root, name, 'Contents', 'Resources', path)
+          if (await deps.exists(candidate)) {
+            return { command: candidate, source: name === 'Codex.app' ? 'codex-desktop' : 'chatgpt-desktop' }
+          }
         }
       }
     }
   }
+}
+
+// Explorer has no agent-provided CLI path. Only accept a Desktop-managed
+// copy matching the installed package or bearing a valid OpenAI signature.
+async function windowsDesktopCopy(deps: RuntimeDependencies): Promise<string | undefined> {
+  const local = deps.env.LOCALAPPDATA
+  if (!local || !win32.isAbsolute(local)) return
+  const base = win32.join(local, 'OpenAI', 'Codex', 'bin')
+  if (!await deps.exists(base)) return
+  try {
+    const build = (await deps.run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', String.raw`
+      $root = Join-Path $env:LOCALAPPDATA 'OpenAI\Codex\bin'
+      $package = Get-AppxPackage -Name OpenAI.Codex | Select-Object -First 1
+      $hash = $null
+      if ($package) {
+        $exe = Join-Path $package.InstallLocation 'app\resources\codex.exe'
+        try { $hash = (Get-FileHash -LiteralPath $exe -ErrorAction Stop).Hash } catch {}
+      }
+      foreach ($dir in (Get-ChildItem -LiteralPath $root -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 4)) {
+        $file = Join-Path $dir.FullName 'codex.exe'
+        if (!(Test-Path -LiteralPath $file -PathType Leaf)) { continue }
+        if ($hash -and (Get-FileHash -LiteralPath $file).Hash -eq $hash) { $dir.Name; break }
+        $sig = Get-AuthenticodeSignature -LiteralPath $file
+        if ($sig.Status -eq 'Valid' -and $sig.SignerCertificate.Subject -match '^CN="?OpenAI(,| )') { $dir.Name; break }
+      }`])).trim()
+    if (/^[a-z0-9_-][a-z0-9._-]*$/i.test(build)) return win32.join(base, build, 'codex.exe')
+  } catch { /* The standard CLI lookup remains available. */ }
 }
 
 async function* runtimeCandidates(deps: RuntimeDependencies): AsyncGenerator<RuntimeCandidate> {
@@ -70,6 +105,10 @@ async function* runtimeCandidates(deps: RuntimeDependencies): AsyncGenerator<Run
   const inherited = deps.env.CODEX_APP_RUNTIME_CLI_PATH
   if (inherited && (!desktop || win32.relative(desktop.command, inherited) !== '') && await deps.exists(inherited)) {
     yield { command: inherited, source: 'inherited' }
+  }
+  if (deps.packaged && deps.platform === 'win32') {
+    const copy = await windowsDesktopCopy(deps)
+    if (copy && copy !== inherited) yield { command: copy, source: 'codex-desktop' }
   }
   yield { command: 'codex', source: 'standalone' }
 }

@@ -16,6 +16,7 @@ import { isAppCheckedPortfolioBuild, isPortfolioBuildLesson } from '../../../../
 import { moduleThreeFirstBuildPrompt, moduleThreeFinishPrompt } from '../../../../shared/module-three-prompts'
 import teacherImage from '../assets/teacher-triet.png'
 import { ModuleThreeFinishPanel } from './ModuleThreeFinishPanel'
+import { PlanningSubmitAction } from './PlanningSubmitAction'
 import { PracticeProgress } from './PracticeProgress'
 import { PracticeSuccess } from './PracticeSuccess'
 import { practiceGuideAnchor } from './practice-guide-anchors'
@@ -548,6 +549,7 @@ export function TeacherWorkspace({
   const currentTeacherStatus = teacherStatus[teacherRuntime.connection]
   const practiceMode = Boolean(workspace?.activePractice)
   const setupPractice = workspace?.activePractice?.practiceId === 'm1-codex-safe-setup'
+  const planningSubmission = workspace?.activePractice?.practiceId === 'm2-portfolio-planning' && workspace.portfolioPackage?.kind === 'planning'
   const compactPractice = practiceMode && !embedded
   const firstBuild = workspace?.activePractice?.practiceId === 'm3-portfolio-build'
     && isPortfolioBuildLesson(context?.checkpointId)
@@ -691,7 +693,7 @@ export function TeacherWorkspace({
                 : workspace?.review?.status === 'needs-work'
                   ? 'Có mục cần bổ sung'
                   : 'Sẵn sàng đối chiếu tiến độ'}</strong>
-              {!compactPractice ? <p>{moduleThreeFinish ? 'Khi hài lòng với portfolio, bấm Hoàn thành bài tập.'
+              {!compactPractice && !planningSubmission ? <p>{moduleThreeFinish ? 'Khi hài lòng với portfolio, bấm Hoàn thành bài tập.'
                 : 'Triết sẽ cập nhật bằng chứng từ đúng task Codex rồi duyệt tiến độ hiện tại.'}</p> : null}
             </div> : null}
             {moduleThreeFinish && workspace ? (
@@ -708,6 +710,11 @@ export function TeacherWorkspace({
                     compact={!embedded} onReturn={() => void returnToCourse()} />
                 </PracticeSuccess>}
               />
+            ) : planningSubmission && workspace.activePractice ? (
+              <PlanningSubmitAction key={workspace.activePractice.runId + ':' + workspace.activePractice.generation}
+                workspace={workspace} api={window.courseCompanion} onWorkspaceChange={applyWorkspace}
+                disabled={workspaceRefreshing || reviewBusy || hintBusy || returnBusy}
+                onBusyChange={setReviewBusy} />
             ) : workspace?.activePractice ? (
               <button
                 className={'pixel-review-primary' + (reviewBusy ? ' is-busy' : '')}

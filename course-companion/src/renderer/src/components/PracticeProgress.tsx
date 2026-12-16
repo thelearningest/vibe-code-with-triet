@@ -260,7 +260,7 @@ export function PracticeProgress({
   const needsPackageSubmission = workspace.portfolioPackage?.ready && !workspace.portfolioPackage.approved
   const packageSubmissionLabel = workspace.portfolioPackage?.kind === 'release'
     ? 'Chấp nhận portfolio trên mạng và nộp bài'
-    : workspace.portfolioPackage?.kind === 'build' ? 'Chấp nhận website và nộp bài' : 'Duyệt và nộp gói planning'
+    : workspace.portfolioPackage?.kind === 'build' ? 'Chấp nhận website và nộp bài' : 'Bấm “Nộp bài”'
   const reviewNextAction = reviewStatus === 'passed'
     ? 'Quay lại khóa học để tiếp tục.'
     : needsPackageSubmission ? packageSubmissionLabel

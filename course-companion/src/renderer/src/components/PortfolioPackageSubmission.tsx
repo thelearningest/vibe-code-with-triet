@@ -36,7 +36,7 @@ function PortfolioDocumentSubmission({ workspace, api, disabled, onWorkspaceChan
   const accepted = approved && approvalDigest === packageView.sourceDigest
 
   const submit = async () => {
-    if (!api?.approvePortfolioPackage || !accepted || !packageView.sourceDigest || busy || disabled) return
+    if (!build || !api?.approvePortfolioPackage || !accepted || !packageView.sourceDigest || busy || disabled) return
     setBusy(true)
     onBusyChange?.(true)
     setError('')
@@ -46,14 +46,14 @@ function PortfolioDocumentSubmission({ workspace, api, disabled, onWorkspaceChan
       const confirmed = await api.approvePortfolioPackage({
         runId: active.runId, generation: active.generation, practiceId: active.practiceId,
         practiceVersion: active.practiceVersion, courseRunId: loaded.progress.courseRunId,
-        sourceDigest: packageView.sourceDigest, ...(build ? { approveWebsite: true as const } : { approvePrd: true as const, approvePlan: true as const })
+        sourceDigest: packageView.sourceDigest, approveWebsite: true
       })
       onWorkspaceChange?.(confirmed)
       const reviewed = await api.reviewPractice()
       if ('error' in reviewed) setError(reviewed.error.message)
       else onWorkspaceChange?.(reviewed.workspace)
     } catch {
-      setError(build ? 'Chưa thể nộp bài hiện tại. Hãy làm mới bằng chứng, xem lại website rồi thử lại.' : 'Chưa thể nộp gói hiện tại. Hãy làm mới tài liệu, kiểm tra lại PRD và kế hoạch rồi thử lại.')
+      setError('Chưa thể nộp bài hiện tại. Hãy làm mới bằng chứng, xem lại website rồi thử lại.')
     } finally {
       setBusy(false)
       onBusyChange?.(false)
@@ -82,18 +82,20 @@ function PortfolioDocumentSubmission({ workspace, api, disabled, onWorkspaceChan
         !artifactPaths.some((path) => issue.startsWith(`${path}: `)))
         .map((issue) => <p className="practice-package-notice" key={issue}>{issue}</p>)}
       {packageView.unexpectedPaths.length > 0 ? <p className="practice-package-notice">Ngoài phạm vi: {packageView.unexpectedPaths.join(', ')}</p> : null}
-      {!packageView.ready && packageView.issues.length === 0 ? <p className="practice-package-notice">{build ? 'Ghi lại kết quả kiểm tra và quan sát trên website hiện tại trước khi nộp.' : onRefresh ? 'Lưu đủ sáu tệp rồi làm mới bằng chứng để kiểm tra gói hiện tại.' : 'Lưu đủ sáu tệp rồi chọn “Cập nhật và kiểm tra tiến độ” để kiểm tra gói hiện tại.'}</p> : null}
-      <label className="practice-package-approval">
-        <input type="checkbox" checked={accepted} disabled={busy || disabled || !packageView.ready}
-          onChange={() => { setApproved(!accepted); setApprovalDigest(packageView.sourceDigest) }} />
-        {build ? 'Tôi đã xem website, đối chiếu kết quả kiểm tra và chấp nhận phiên bản hiện tại.' : 'Tôi đã đọc và duyệt PRD cùng kế hoạch triển khai hiện tại.'}
-      </label>
-      <div className="practice-brief-actions">
-        {onRefresh ? <button type="button" disabled={busy || disabled} onClick={onRefresh}>Làm mới bằng chứng</button> : null}
-        <button type="button" aria-busy={busy} disabled={busy || disabled || !accepted || !packageView.ready || !onWorkspaceChange || !api?.approvePortfolioPackage}
-          onClick={() => void submit()}>{busy ? <span className="pixel-chat-thinking-dots" aria-hidden="true"><i /><i /><i /></span> : null}{busy ? 'Đang kiểm tra gói…' : build ? 'Chấp nhận website và nộp bài' : 'Duyệt và nộp gói planning'}</button>
-      </div>
-      {error ? <p className="practice-package-notice" ref={errorRef} tabIndex={-1} role="alert">{error}</p> : null}
+      {!packageView.ready && packageView.issues.length === 0 ? <p className="practice-package-notice">{build ? 'Ghi lại kết quả kiểm tra và quan sát trên website hiện tại trước khi nộp.' : 'Lưu đủ sáu tệp rồi bấm “Nộp bài”.'}</p> : null}
+      {build ? <>
+        <label className="practice-package-approval">
+          <input type="checkbox" checked={accepted} disabled={busy || disabled || !packageView.ready}
+            onChange={() => { setApproved(!accepted); setApprovalDigest(packageView.sourceDigest) }} />
+          Tôi đã xem website, đối chiếu kết quả kiểm tra và chấp nhận phiên bản hiện tại.
+        </label>
+        <div className="practice-brief-actions">
+          {onRefresh ? <button type="button" disabled={busy || disabled} onClick={onRefresh}>Làm mới bằng chứng</button> : null}
+          <button type="button" aria-busy={busy} disabled={busy || disabled || !accepted || !packageView.ready || !onWorkspaceChange || !api?.approvePortfolioPackage}
+            onClick={() => void submit()}>{busy ? <span className="pixel-chat-thinking-dots" aria-hidden="true"><i /><i /><i /></span> : null}{busy ? 'Đang kiểm tra gói…' : 'Chấp nhận website và nộp bài'}</button>
+        </div>
+        {error ? <p className="practice-package-notice" ref={errorRef} tabIndex={-1} role="alert">{error}</p> : null}
+      </> : null}
     </section>
   )
 }

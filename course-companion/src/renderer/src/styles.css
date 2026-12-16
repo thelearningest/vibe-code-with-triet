@@ -1032,7 +1032,17 @@ button:focus-visible {
 }
 .pixel-agents-levels__tree li { color: var(--pixel-muted); white-space: pre; }
 .pixel-agents-levels__tree li.is-file { color: var(--pixel-accent); }
-.pixel-agents-levels__tree li.is-file::before { color: var(--pixel-line); content: "└─ "; }
+.pixel-agents-levels__tree li.is-file::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: 1.5ch;
+  height: .8em;
+  margin: 0 1ch 0 .5ch;
+  vertical-align: .3em;
+  border-left: 1px solid var(--pixel-line);
+  border-bottom: 1px solid var(--pixel-line);
+}
 .pixel-guidance-board.is-agents-levels .pixel-agents-levels p { margin-top: 12px; }
 .pixel-guidance-board.is-agents-levels .pixel-agents-levels p + p { margin-top: 8px; }
 .pixel-guidance-board.is-agents-usage .pixel-agents-levels article > h2 {

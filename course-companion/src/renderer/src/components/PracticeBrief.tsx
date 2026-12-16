@@ -5,6 +5,7 @@ import { PracticeScreenshotGuide } from './PracticeScreenshotGuide'
 import { useEffect, useState } from 'react'
 import type { PracticeIdentity, PracticeWorkspaceView } from '../../../../shared/contracts'
 import { moduleThreeFirstBuildPrompt, moduleThreeFinishPrompt } from '../../../../shared/module-three-prompts'
+import { PlanningSubmitAction } from './PlanningSubmitAction'
 import { PracticeProgress } from './PracticeProgress'
 import { PracticeSwitchDialog } from './PracticeSwitchDialog'
 import { PracticeIntroduction } from './PracticeIntroduction'
@@ -285,6 +286,11 @@ export function PracticeBrief({
         {!guidePractice && <PracticeStartPrompt practiceId={identity.practiceId} prompt={startPrompt} title={workspace.title} />}
       </section>
 
+      {planningPractice && hasRequestedPractice && workspace.portfolioPackage?.kind === 'planning' ? (
+        <PlanningSubmitAction key={workspace.activePractice!.runId + ':' + workspace.activePractice!.generation}
+          workspace={workspace} api={window.courseCompanion} onWorkspaceChange={setWorkspace}
+          disabled={busy || switching} onBusyChange={setBusy} />
+      ) : null}
       {!firstBuild && !buildGuide && (!introduction || hasRequestedPractice) ? <PracticeProgress
         workspace={workspace}
         showObjective={false}

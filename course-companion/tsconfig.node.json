@@ -20,6 +20,8 @@
     "electron/**/*.ts",
     "shared/**/*.ts",
     "src/renderer/src/components/ExternalLink.tsx",
+    "src/renderer/src/components/PlanningSubmitAction.tsx",
+    "src/renderer/src/components/PracticeReviewElapsed.tsx",
     "src/renderer/src/components/PracticeProgress.tsx",
     "src/renderer/src/components/PracticeIntroduction.tsx",
     "src/renderer/src/components/PracticeStartPrompt.tsx",

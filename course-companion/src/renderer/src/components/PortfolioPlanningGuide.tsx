@@ -30,7 +30,7 @@ export function PortfolioPlanningGuide({ introduction, controls }: { introductio
           {step === 2 && <div className="submit-view">
             <div><strong>▱ &nbsp;planning/</strong><div className="files">{introduction.reference.map(([, path]) =>
               <span className="file" key={path}>{path.replace(/^planning\//, '')}</span>)}</div></div>
-            <div className="review"><img className="portrait" src={portrait} alt="Triết" /><b>Duyệt và nộp gói planning</b></div>
+            <div className="review"><img className="portrait" src={portrait} alt="Triết" /><b>Nộp bài</b></div>
           </div>}
         </div></div>
         <figcaption aria-live="polite">{introduction.steps[step]}</figcaption>

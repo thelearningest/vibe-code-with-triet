@@ -2,7 +2,7 @@ import { isAppCheckedPortfolioBuild, isPortfolioBuildLesson, isPortfolioBuildPac
 import { PortfolioCodexProjectError, PortfolioCodexProjectService } from './portfolio-codex-project-service'
 import { CodexDesktopProjectRegistry } from './codex-desktop-project-registry'
 import { app, BrowserWindow, dialog, ipcMain, screen, shell } from 'electron'
-import { existsSync, mkdirSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync } from 'node:fs'
 import { rename, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -191,7 +191,18 @@ const practiceDefinitionRepository = new PracticeDefinitionRepository(
 )
 let companionAlwaysOnTop = true
 const progressRepository = new ProgressRepository(app.getPath('userData'))
-const courseRoot = process.env.COURSE_COMPANION_WORKSPACE_ROOT || resolve(app.getAppPath(), '..')
+// Keep the Module 1 task outside the signed installation. Its path must stay
+// writable and stable across launches, including when the disk image is gone.
+function resolveCourseRoot(): string {
+  if (process.env.COURSE_COMPANION_WORKSPACE_ROOT) return process.env.COURSE_COMPANION_WORKSPACE_ROOT
+  if (!app.isPackaged) return resolve(app.getAppPath(), '..')
+  const root = join(app.getPath('userData'), 'course')
+  cpSync(join(process.resourcesPath, 'pilot-workspace'), join(root, 'pilot-workspace'), {
+    recursive: true, force: false
+  })
+  return root
+}
+const courseRoot = resolveCourseRoot()
 const practiceGuideDefinitionRepository = new PracticeGuideDefinitionRepository(practiceGuidesDirectory())
 const practiceGuideStateRepository = new PracticeGuideStateRepository(app.getPath('userData'))
 const practiceGuideCoordinator = new PracticeGuideCoordinator(
